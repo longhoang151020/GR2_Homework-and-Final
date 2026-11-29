@@ -1,0 +1,35 @@
+{
+  "run_id": "KT_20261127T094948662668Z",
+  "code": "KT",
+  "kind": "pilot",
+  "status": "complete",
+  "start_utc": "2026-11-27T09:49:48.662+00:00",
+  "device": "cpu",
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "torch": "2.14.0",
+  "torchvision": "0.29.0",
+  "numpy": "2.5.3",
+  "threads": 4,
+  "mps": false,
+  "cuda": false,
+  "dataset_sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+  "config": {
+    "seed": 2026,
+    "timings": [
+      [
+        "cnn",
+        128
+      ],
+      [
+        "vgg16",
+        32
+      ]
+    ],
+    "steps": 4,
+    "lr": 0.0003
+  },
+  "selection_rule": "PublicTest: macro-F1 (highest first), then accuracy (highest), loss (lowest), epoch (earliest), configuration ID (ascending).",
+  "end_utc": "2026-11-27T09:49:50.270+00:00"
+}

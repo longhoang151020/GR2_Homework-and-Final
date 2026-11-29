@@ -1,0 +1,14 @@
+{
+  "layer": "features.28",
+  "shape": [
+    512,
+    512,
+    3,
+    3
+  ],
+  "first_shown": 12,
+  "rule": "One input channel per output, maximum sum of squared kernel weights; tie: smaller index.",
+  "vmax": 0.13893121480941772,
+  "atlas_columns": 16,
+  "atlas_order": "row-major, zero-based"
+}

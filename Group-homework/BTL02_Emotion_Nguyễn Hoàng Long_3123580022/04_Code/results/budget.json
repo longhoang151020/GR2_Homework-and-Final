@@ -1,0 +1,20 @@
+{
+  "locked_utc": "2026-11-27T09:50:26.824+00:00",
+  "pilot": "runs/KT_20261127T094948662668Z/batches.csv",
+  "timing": {
+    "cnn": {
+      "measured_batch_seconds": 0.016891750012291595,
+      "batch": 128,
+      "estimated_training_seconds_per_epoch": 3.7886347742412454,
+      "epochs": 12
+    },
+    "vgg16": {
+      "measured_batch_seconds": 0.3449137500138022,
+      "batch": 32,
+      "estimated_training_seconds_per_epoch": 309.44152653582023,
+      "epochs": 4
+    }
+  },
+  "scope": "All 28709 training images per epoch. Full PublicTest after each epoch. No early stopping.",
+  "rule": "Max PublicTest macro-F1, then max accuracy, min loss, earlier epoch, smaller experiment ID."
+}

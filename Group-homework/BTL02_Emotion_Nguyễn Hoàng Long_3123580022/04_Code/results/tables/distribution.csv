@@ -1,0 +1,8 @@
+id,label,Training,PublicTest,PrivateTest
+0,Angry,3995,467,491
+1,Disgust,436,56,55
+2,Fear,4097,496,528
+3,Happy,7215,895,879
+4,Sad,4830,653,594
+5,Surprise,3171,415,416
+6,Neutral,4965,607,626

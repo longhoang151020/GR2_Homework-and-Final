@@ -1,0 +1,62 @@
+{
+  "selected_utc": "2026-11-27T15:21:56.837+00:00",
+  "rule": "PublicTest: macro-F1 (highest first), then accuracy (highest), loss (lowest), epoch (earliest), configuration ID (ascending).",
+  "dataset_sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+  "winner": {
+    "code": "TN04",
+    "run_id": "TN04_20261127T145737878794Z",
+    "epochs": 4,
+    "epoch": 4,
+    "val_loss": 1.080257991390595,
+    "val_acc": 0.6584006687099471,
+    "val_macro_f1": 0.6175155213863778,
+    "checkpoint": "runs/TN04_20261127T145737878794Z/best.pt",
+    "checkpoint_sha256": "704a7b37fb3fe3cb4af6d0581984ed7e913cb6fdc266f4f48fe2a781610a83b6"
+  },
+  "candidates": [
+    {
+      "code": "TN01",
+      "run_id": "TN01_20261127T095027544957Z",
+      "epochs": 12,
+      "epoch": 11,
+      "val_loss": 1.297854498356755,
+      "val_acc": 0.5408191696851491,
+      "val_macro_f1": 0.46248502270037406,
+      "checkpoint": "runs/TN01_20261127T095027544957Z/best.pt",
+      "checkpoint_sha256": "b0e62302c2d0ad873ad0e1831d685b7f6044fc66dd0048ec4cd147c2091f601b"
+    },
+    {
+      "code": "TN02",
+      "run_id": "TN02_20261127T095115998967Z",
+      "epochs": 12,
+      "epoch": 11,
+      "val_loss": 1.2386634337865532,
+      "val_acc": 0.5366397325160212,
+      "val_macro_f1": 0.4758290705845206,
+      "checkpoint": "runs/TN02_20261127T095115998967Z/best.pt",
+      "checkpoint_sha256": "3c170c6d21bf50aaa847af1e8ccf9b872ee2409ab662e60c431391bd05072367"
+    },
+    {
+      "code": "TN03",
+      "run_id": "TN03_20261127T095204116777Z",
+      "epochs": 4,
+      "epoch": 4,
+      "val_loss": 1.151438136923177,
+      "val_acc": 0.5622736138200056,
+      "val_macro_f1": 0.4616903232830484,
+      "checkpoint": "runs/TN03_20261127T095204116777Z/best.pt",
+      "checkpoint_sha256": "f50371f27348d4408b2d1207b49e0ebc09e147bb24b064f53984a9aebc57419f"
+    },
+    {
+      "code": "TN04",
+      "run_id": "TN04_20261127T145737878794Z",
+      "epochs": 4,
+      "epoch": 4,
+      "val_loss": 1.080257991390595,
+      "val_acc": 0.6584006687099471,
+      "val_macro_f1": 0.6175155213863778,
+      "checkpoint": "runs/TN04_20261127T145737878794Z/best.pt",
+      "checkpoint_sha256": "704a7b37fb3fe3cb4af6d0581984ed7e913cb6fdc266f4f48fe2a781610a83b6"
+    }
+  ]
+}

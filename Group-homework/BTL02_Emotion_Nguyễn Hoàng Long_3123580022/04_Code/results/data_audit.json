@@ -1,0 +1,40 @@
+{
+  "source": "fer2013.csv",
+  "sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+  "checked_utc": "2026-11-27T09:48:52.390+00:00",
+  "labels": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ],
+  "shape": [
+    1,
+    48,
+    48
+  ],
+  "pixel_range": {
+    "Training": [
+      0,
+      255
+    ],
+    "PublicTest": [
+      0,
+      255
+    ],
+    "PrivateTest": [
+      0,
+      255
+    ]
+  },
+  "counts": {
+    "Training": 28709,
+    "PublicTest": 3589,
+    "PrivateTest": 3589
+  },
+  "min_observed": 0,
+  "max_observed": 255
+}

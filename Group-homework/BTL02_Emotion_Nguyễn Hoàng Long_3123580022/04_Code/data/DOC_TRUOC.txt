@@ -1,0 +1,5 @@
+Đặt tệp fer2013.csv (3 cột emotion, pixels, Usage) vào thư mục này.
+Tệp gốc tải từ trang Kaggle của cuộc thi Challenges in Representation Learning: Facial Expression Recognition.
+SHA-256 của bản nhóm đã dùng: 3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b
+
+Nếu chạy lại TN04 mà máy không có mạng, đặt thêm vgg16-397923af.pth (trọng số ImageNet của torchvision) vào đây.

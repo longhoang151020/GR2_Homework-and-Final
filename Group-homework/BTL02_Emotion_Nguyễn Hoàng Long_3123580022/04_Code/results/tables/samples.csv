@@ -1,0 +1,15 @@
+row,column,split,csv_row,label
+1,1,Training,5006,Angry
+2,1,Training,24655,Angry
+1,2,Training,9914,Disgust
+2,2,Training,16932,Disgust
+1,3,Training,2122,Fear
+2,3,Training,10518,Fear
+1,4,Training,10121,Happy
+2,4,Training,23853,Happy
+1,5,Training,20295,Sad
+2,5,Training,25986,Sad
+1,6,Training,5449,Surprise
+2,6,Training,25027,Surprise
+1,7,Training,8758,Neutral
+2,7,Training,2830,Neutral

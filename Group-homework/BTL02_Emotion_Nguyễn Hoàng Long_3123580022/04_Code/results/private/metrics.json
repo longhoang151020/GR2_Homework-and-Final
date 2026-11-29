@@ -1,0 +1,28 @@
+{
+  "code": "TN04",
+  "run_id": "TN04_20261127T145737878794Z",
+  "epoch": 4,
+  "split": "PrivateTest",
+  "labels": [
+    "Angry",
+    "Disgust",
+    "Fear",
+    "Happy",
+    "Sad",
+    "Surprise",
+    "Neutral"
+  ],
+  "checkpoint": "runs/TN04_20261127T145737878794Z/best.pt",
+  "checkpoint_sha256": "704a7b37fb3fe3cb4af6d0581984ed7e913cb6fdc266f4f48fe2a781610a83b6",
+  "start_utc": "2026-11-27T15:21:57.782+00:00",
+  "end_utc": "2026-11-27T15:22:10.181+00:00",
+  "device": "cpu",
+  "dataset_sha256": "3b8d9617d1017f34733c8f2474d7784c563ce86c40a86ac12c2d37cc968f871b",
+  "n": 3589,
+  "correct": 2379,
+  "loss": 1.038453377399248,
+  "accuracy": 0.6628587350236835,
+  "macro_f1": 0.6341697628600721,
+  "macro_precision": 0.6538080401481701,
+  "macro_recall": 0.6501587271271482
+}

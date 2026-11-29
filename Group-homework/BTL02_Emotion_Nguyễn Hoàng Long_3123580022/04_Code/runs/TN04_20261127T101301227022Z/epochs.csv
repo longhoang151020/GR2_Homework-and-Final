@@ -1,0 +1,1 @@
+epoch,ended_utc,seconds,train_n,train_loss,train_acc,train_macro_f1,val_n,val_loss,val_acc,val_macro_f1,new_best

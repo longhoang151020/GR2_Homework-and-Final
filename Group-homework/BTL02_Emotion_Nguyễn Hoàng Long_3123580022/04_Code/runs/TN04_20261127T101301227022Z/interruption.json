@@ -1,0 +1,7 @@
+{
+  "observed_utc": "2026-11-27T14:57:36.941+00:00",
+  "status": "interrupted",
+  "epochs_done": 0,
+  "reason": "Lần chạy dừng trước khi xong epoch 1 nên chưa có epoch nào được ghi và chưa có best.pt. TN04 được chạy lại từ đầu với mã lần chạy mới (TN04_20261127T145737878794Z).",
+  "end_utc": null
+}
