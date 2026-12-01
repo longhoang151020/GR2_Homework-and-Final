@@ -1,12 +1,12 @@
 from pathlib import Path 
 import gdown 
 
-BASE_DIR = Path("/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/data/type_txt")
+BASE_DIR = Path(__file__).resolve().parent / "type_txt"
 
 FILES = {
         "train": {
         "sentences": "https://drive.google.com/uc?id=1nzak5OkrheRV1ltOGCXkT671bmjODLhP&export=download",
-        "sentiments": "https://drive.google.com/uc?id=1ye-gOZIBqXdKOoi_YxvpT6FeRNmViPPv&export=down load",
+        "sentiments": "https://drive.google.com/uc?id=1ye-gOZIBqXdKOoi_YxvpT6FeRNmViPPv&export=download",
         "topics": "https://drive.google.com/uc?id=14MuDtwMnNOcr4z_8KdpxprjbwaQ7lJ_C&export=download",
     },
     "validation": {
@@ -23,7 +23,7 @@ FILES = {
 }
 
 for split,files in FILES.items():
-    outputs_dir = BASE_DIR / split 
+    outputs_dir = BASE_DIR / split
     outputs_dir.mkdir(parents=True, exist_ok =True)
 
     for name, file_id in files.items(): 

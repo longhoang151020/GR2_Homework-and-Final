@@ -1,7 +1,7 @@
 import pandas as pd 
 from pathlib import Path 
 
-BASE_DIR = Path("/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/data")
+BASE_DIR = Path(__file__).resolve().parent
 
 def load_split(split): 
     path = BASE_DIR / "type_txt" / split 
