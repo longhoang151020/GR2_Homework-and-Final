@@ -1,0 +1,43 @@
+ĐANG TÁCH TỪ TIẾNG VIỆT
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 197/197 [00:00<00:00, 37614.51it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                        | Status     |
+---------------------------+------------+-
+lm_head.dense.weight       | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.bias         | [38;5;208mUNEXPECTED[0m |
+lm_head.bias               | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.bias    | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.weight  | [38;5;208mUNEXPECTED[0m |
+classifier.out_proj.bias   | [31mMISSING[0m    |
+classifier.out_proj.weight | [31mMISSING[0m    |
+classifier.dense.bias      | [31mMISSING[0m    |
+classifier.dense.weight    | [31mMISSING[0m    |
+
+Notes:
+- [38;5;208mUNEXPECTED:[0m	[3mcan be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+- [31mMISSING:[0m	[3mthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+
+---- Epoch 1 / 4 ---
+Fetching 8 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 1325.42it/s]
+Download complete:                                                                                                                       |  0.00B            
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 715/715 [03:27<00:00,  3.45it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 99/99 [00:07<00:00, 13.15it/s]
+Train Loss: 0.2745 | Val Loss: 0.2337 | Val Macro-F1: 0.8269
+
+---- Epoch 2 / 4 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 715/715 [03:32<00:00,  3.37it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 99/99 [00:07<00:00, 12.99it/s]
+Train Loss: 0.1714 | Val Loss: 0.2344 | Val Macro-F1: 0.8476
+
+---- Epoch 3 / 4 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 715/715 [03:30<00:00,  3.39it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 99/99 [00:07<00:00, 12.92it/s]
+Train Loss: 0.1282 | Val Loss: 0.2157 | Val Macro-F1: 0.8658
+
+---- Epoch 4 / 4 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 715/715 [03:33<00:00,  3.34it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 99/99 [00:07<00:00, 13.41it/s]
+Train Loss: 0.0987 | Val Loss: 0.2282 | Val Macro-F1: 0.8542

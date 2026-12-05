@@ -1,0 +1,134 @@
+ĐANG TÁCH TỪ TIẾNG VIỆT
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 678/678 [00:00<00:00, 1.46MB/s]
+vocab.txt: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████| 895k/895k [00:00<00:00, 43.0MB/s]
+bpe.codes: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████| 1.14M/1.14M [00:00<00:00, 102MB/s]
+tokenizer.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 3.13M/3.13M [00:00<00:00, 136MB/s]
+pytorch_model.bin: downloading bytes: ███████████████████████████████████████████████████████████████████████████████████████████████████|  514MB, 22.1MB/s  
+pytorch_model.bin: reconstructing file: 100%|███████████████████████████████████████████████████████████████████████████████████|  540MB /  540MB, 31.5MB/s  
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 197/197 [00:00<00:00, 25785.73it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                        | Status     |
+---------------------------+------------+-
+lm_head.dense.weight       | [38;5;208mUNEXPECTED[0m |
+lm_head.bias               | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.weight  | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.bias         | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.bias    | [38;5;208mUNEXPECTED[0m |
+classifier.dense.weight    | [31mMISSING[0m    |
+classifier.out_proj.weight | [31mMISSING[0m    |
+classifier.dense.bias      | [31mMISSING[0m    |
+classifier.out_proj.bias   | [31mMISSING[0m    |
+
+Notes:
+- [38;5;208mUNEXPECTED:[0m	[3mcan be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+- [31mMISSING:[0m	[3mthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+
+---- Epoch 1 / 4 ---
+model.safetensors: downloading bytes: ███████████████████████████████████████████████████████████████████████████████████████████████████|  514MB, 19.3MB/s  
+model.safetensors: reconstructing file: 100%|███████████████████████████████████████████████████████████████████████████████████|  540MB /  540MB, 37.0MB/s  
+metadata.json: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████| 1.16k/1.16k [00:00<00:00, 600kB/s]
+Fetching 8 files: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:56<00:00,  7.08s/it]
+Training:   0%|▎                                                                                                             | 1/358 [00:01<07:16,  1.22s/it]
+Traceback (most recent call last):██████████████████████████████████████████████████████████████████████████████████████████████| 5.95MB / 5.95MB,  201kB/s  
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/Phobert_baseline.py", line 101, in <module>| 1/358 [00:01<06:06,  1.03s/it]
+    outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 942, in forward
+    outputs = self.roberta(
+              ^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 629, in forward
+    encoder_outputs = self.encoder(
+                      ^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 510, in forward
+    hidden_states = layer_module(
+                    ^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 456, in forward
+    layer_output = apply_chunking_to_forward(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/pytorch_utils.py", line 199, in apply_chunking_to_forward
+    return forward_fn(*input_tensors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 462, in feed_forward_chunk
+    intermediate_output = self.intermediate(attention_output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/roberta/modeling_roberta.py", line 383, in forward
+    hidden_states = self.intermediate_act_fn(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/.cache/huggingface/hub/kernels--kernels-community--activation/snapshots/4f0a0db9ca95992e611290b1c22809ff9e261117/build/torch-stable-abi210-cu130-x86_64-linux/layers.py", line 57, in forward
+    return ops.gelu_forward(x)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/_ops.py", line 1279, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/_library/autograd.py", line 121, in autograd_impl
+    result = Generated.apply(*args, Metadata(keyset, keyword_only_args))  # type: ignore[attr-defined]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/autograd/function.py", line 625, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/_library/autograd.py", line 51, in forward
+    result = op.redispatch(keyset & _C._after_autograd_keyset, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/torch/_ops.py", line 882, in redispatch
+    return self._handle.redispatch_boxed(keyset, *args, **kwargs)  # type: ignore[return-value]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 3.68 GiB of which 38.69 MiB is free. Including non-PyTorch memory, this process has 3.58 GiB memory in use. Of the allocated memory 3.24 GiB is allocated by PyTorch, and 229.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) (originally from torch_call_dispatcher( "aten::new_empty", "", stack.data(), TORCH_ABI_VERSION) API call failed at /nix/store/pm30lxjf6rwnb35pgln88pw7zmfj94qi-python3.14-torch-2.14.0/lib/python3.14/site-packages/torch/include/torch/csrc/stable/ops.h, line 961)

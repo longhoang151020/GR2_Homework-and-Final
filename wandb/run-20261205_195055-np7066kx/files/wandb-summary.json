@@ -1,0 +1,1 @@
+{"avg_train_loss":0.0987329932554931,"avg_val_loss":0.22822634816273218,"_step":3,"_runtime":1124.182,"_wandb":{"runtime":1124.182},"val_macro_F1":0.8541539812416864,"_timestamp":1.7964761801291876e+09,"epoch":3}

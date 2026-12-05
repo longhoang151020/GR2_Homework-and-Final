@@ -1,0 +1,73 @@
+_wandb:
+    value:
+        cli_version: 0.31.3
+        e:
+            01a2463b-d208-7c3b-9869-dd0f55490811:
+                codePath: src/models/Phobert_baseline.py
+                codePathLocal: src/models/Phobert_baseline.py
+                cpu:
+                    model: 12th Gen Intel(R) Core(TM) i5-12500H
+                cpu_count: 12
+                cpu_count_logical: 16
+                cudaVersion: "13.2"
+                disk:
+                    /:
+                        total: "48891670528"
+                        used: "40073818112"
+                email: thanhlephuoc0202@gmail.com
+                executable: /home/thanh/miniconda3/envs/pytorch_env/bin/python3
+                git:
+                    commit: 12c18b95c62b3299908b9f39ce5b48c35bca76a3
+                    remote: git@github.com:longhoang151020/student-feedback-sentiment.git
+                gpu: NVIDIA GeForce RTX 3050 Ti Laptop GPU
+                gpu_count: 1
+                gpu_nvidia:
+                    - architecture: Ampere
+                      cudaCores: 2560
+                      memoryTotal: "4294967296"
+                      name: NVIDIA GeForce RTX 3050 Ti Laptop GPU
+                      pciBusId: "00000000:01:00.0"
+                      uuid: GPU-da81837c-0d04-a494-b898-e84b8f796fba
+                host: localhost
+                memory:
+                    total: "16474730496"
+                os: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+                program: /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/Phobert_baseline.py
+                python: CPython 3.11.15
+                root: /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment
+                startedAt: "2026-12-05T12:44:15.230048Z"
+                writerId: 01a2463b-d208-7c3b-9869-dd0f55490811
+        m: []
+        python_version: 3.11.15
+        t:
+            "1":
+                - 1
+                - 5
+                - 11
+                - 49
+                - 53
+            "2":
+                - 1
+                - 5
+                - 11
+                - 41
+                - 49
+                - 53
+            "3":
+                - 13
+                - 16
+            "4": 3.11.15
+            "5": 0.31.3
+            "6": 5.26.0
+            "8":
+                - 17
+            "12": 0.31.3
+            "13": linux-x86_64
+architecture:
+    value: PhoBert
+batch_size:
+    value: 32
+epochs:
+    value: 4
+learning_rate:
+    value: 2e-05
