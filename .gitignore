@@ -10,3 +10,15 @@ data/type_txt/
 data/test/
 data/train/
 data/validation/  
+
+*.safetensors
+*.pt
+*.pth
+*.bin
+data/processed/
+
+*.safetensors
+*.pt
+*.pth
+*.bin
+data/processed/

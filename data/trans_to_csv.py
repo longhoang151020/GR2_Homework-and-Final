@@ -1,10 +1,10 @@
 import pandas as pd 
 from pathlib import Path 
 
-BASE_DIR = Path("/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/data")
+BASE_DIR = Path("/Users/nguyenlong/c++/GR2_Homework-and-Final/data")
 
 def load_split(split): 
-    path = BASE_DIR / "type_txt" / split 
+    path = BASE_DIR / "" / split 
 
     df = pd.DataFrame({
         "sentence" : (path / "sentences.txt").read_text(encoding= "utf-8").splitlines(),
