@@ -1,0 +1,26 @@
+{
+  "min_freq": 2,
+  "bilstm_max_length": 64,
+  "phobert_max_length": 64,
+  "vocab_size": 2079,
+  "pad_id": 0,
+  "unk_id": 1,
+  "phobert_model": "vinai/phobert-base",
+  "label_mapping": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "seed": 42,
+  "normalization": "NFC + whitespace; preserve case, punctuation, stopwords, English",
+  "approved_replacements": {},
+  "segmentation": "underthesea",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "underthesea": "9.5.0",
+    "transformers": "5.24.1",
+    "torch": "2.15.0",
+    "scikit-learn": "1.9.1"
+  }
+}
