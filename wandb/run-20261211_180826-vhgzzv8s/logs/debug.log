@@ -1,0 +1,7 @@
+2026-12-11 18:08:26,441 INFO    MainThread:42477 [wandb_init.py:setup_run_log_directory():744] Logging user logs to /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/wandb/run-20261211_180826-vhgzzv8s/logs/debug.log
+2026-12-11 18:08:26,441 INFO    MainThread:42477 [wandb_init.py:setup_run_log_directory():745] Logging internal logs to /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/wandb/run-20261211_180826-vhgzzv8s/logs/debug-internal.log
+2026-12-11 18:08:26,441 INFO    MainThread:42477 [wandb_init.py:init():788] calling init triggers
+2026-12-11 18:08:26,441 INFO    MainThread:42477 [wandb_init.py:init():793] wandb.init called with sweep_config: {}
+config: {'learning_rate': 2e-05, 'epochs': 5, 'batch_size': 24, 'architecture': 'PhoBert', '_wandb': {}}
+2026-12-11 18:17:56,700 INFO    wandb-AsyncioManager-main:42477 [service_client.py:_forward_responses():122] [no run ID] Reached EOF.
+2026-12-11 18:17:56,700 INFO    wandb-AsyncioManager-main:42477 [mailbox.py:close():154] [no run ID] Closing mailbox, abandoning 1 handles.

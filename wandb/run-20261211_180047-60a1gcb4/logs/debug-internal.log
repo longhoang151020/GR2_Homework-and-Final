@@ -1,0 +1,26 @@
+{"time":"2026-12-11T18:00:47.248129213+07:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-12-11T18:00:47.248185555+07:00","level":"INFO","msg":"stream: starting","core version":"0.31.3"}
+{"time":"2026-12-11T18:00:47.249345717+07:00","level":"INFO","msg":"stream: created new stream","id":"60a1gcb4"}
+{"time":"2026-12-11T18:00:47.249477176+07:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-12-11T18:00:47.249849176+07:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-12-11T18:00:47.249995528+07:00","level":"INFO","msg":"writer: started","stream_id":"60a1gcb4"}
+{"time":"2026-12-11T18:00:47.249953182+07:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-12-11T18:00:47.987435363+07:00","level":"INFO","msg":"filestream: sending request","total_files":1,"events_offset":0,"events_lines":1}
+{"time":"2026-12-11T18:00:48.517642568+07:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-12-11T18:01:02.987767182+07:00","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":1,"events_lines":1,"console_offset":0,"console_lines":25,"uploaded_len":2}
+{"time":"2026-12-11T18:01:03.375440512+07:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-12-11T18:01:17.988411474+07:00","level":"INFO","msg":"filestream: sending request","total_files":2,"events_offset":2,"events_lines":1,"console_offset":24,"console_lines":1}
+{"time":"2026-12-11T18:04:17.989597658+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-12-11T18:07:20.448289753+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": context deadline exceeded"}
+{"time":"2026-12-11T18:10:25.228165657+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": context deadline exceeded"}
+{"time":"2026-12-11T18:13:34.374701888+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-12-11T18:16:08.468701289+07:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-12-11T18:16:51.902161378+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": context deadline exceeded"}
+{"time":"2026-12-11T18:17:50.162489746+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": read tcp 172.20.10.2:47534->34.8.250.101:443: read: connection timed out"}
+{"time":"2026-12-11T18:17:56.692610462+07:00","level":"ERROR+4","msg":"filestream: fatal error: filestream: failed to send: context canceled\nwhile retrying: Post \"https://api.forge.coreweave.com/files/thanhle0202-000-none/sentiment_predict/60a1gcb4/file_stream\": read tcp 172.20.10.2:47534->34.8.250.101:443: read: connection timed out"}
+{"time":"2026-12-11T18:17:56.700679068+07:00","level":"ERROR","msg":"handler: already got exit"}
+{"time":"2026-12-11T18:17:56.700913761+07:00","level":"ERROR","msg":"sender: received exit more than once, ignoring"}
+{"time":"2026-12-11T18:17:56.700910464+07:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-12-11T18:17:56.700957548+07:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-12-11T18:17:56.701038725+07:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-12-11T18:17:56.701052006+07:00","level":"INFO","msg":"stream: all finished"}

@@ -1,0 +1,53 @@
+ĐANG TÁCH TỪ TIẾNG VIỆT
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 197/197 [00:00<00:00, 19210.85it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                        | Status     |
+---------------------------+------------+-
+lm_head.layer_norm.weight  | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.weight       | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.bias    | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.bias         | [38;5;208mUNEXPECTED[0m |
+lm_head.bias               | [38;5;208mUNEXPECTED[0m |
+classifier.dense.bias      | [31mMISSING[0m    |
+classifier.out_proj.bias   | [31mMISSING[0m    |
+classifier.out_proj.weight | [31mMISSING[0m    |
+classifier.dense.weight    | [31mMISSING[0m    |
+
+Notes:
+- [38;5;208mUNEXPECTED:[0m	[3mcan be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+- [31mMISSING:[0m	[3mthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 448.61it/s]
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Download complete:                                                                                                                       |  0.00B            
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:43<00:00,  4.59it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:03<00:00, 18.49it/s]
+Train Loss: 0.2925 | Val Loss: 0.2227 | Val Macro-F1: 0.8023
+
+---- Epoch 2 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:43<00:00,  4.59it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:03<00:00, 18.47it/s]
+Train Loss: 0.1636 | Val Loss: 0.1922 | Val Macro-F1: 0.8674
+
+---- Epoch 3 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:38<00:00,  4.84it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.67it/s]
+Train Loss: 0.1278 | Val Loss: 0.2036 | Val Macro-F1: 0.8610
+
+---- Epoch 4 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.42it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.46it/s]
+Train Loss: 0.0963 | Val Loss: 0.2231 | Val Macro-F1: 0.8620
+
+---- Epoch 5 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:28<00:00,  5.42it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.56it/s]
+Train Loss: 0.0711 | Val Loss: 0.2262 | Val Macro-F1: 0.8632
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/Phobert_baseline.py", line 138, in <module>
+    report_df = pd.DataFrame(report).transpose()
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/core/frame.py", line 869, in __init__
+    raise ValueError("DataFrame constructor not properly called!")
+ValueError: DataFrame constructor not properly called!

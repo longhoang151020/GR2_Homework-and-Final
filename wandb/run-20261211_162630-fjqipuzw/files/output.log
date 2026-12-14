@@ -1,0 +1,43 @@
+ĐANG TÁCH TỪ TIẾNG VIỆT
+[transformers] 401 Client Error. (Request ID: Root=1-6b1bc1d2-4e6b89b85ac89b2a7df8566f;6ab66ec8-f37f-4190-b362-600ab6c8f36a)
+
+Cannot access gated repo for url https://huggingface.co/vinai/phobert-base-v2/resolve/main/model.safetensors.
+Access to model vinai/phobert-base-v2 is restricted. You must have access to it and be authenticated to access it. Please log in.
+Traceback (most recent call last):
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 866, in hf_raise_for_status
+    response.raise_for_status()
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/httpx2/_models.py", line 841, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/vinai/phobert-base-v2/resolve/main/model.safetensors'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/hub.py", line 703, in has_file
+    hf_raise_for_status(response)
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 892, in hf_raise_for_status
+    raise _format(GatedRepoError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.GatedRepoError: 401 Client Error. (Request ID: Root=1-6b1bc1d2-4e6b89b85ac89b2a7df8566f;6ab66ec8-f37f-4190-b362-600ab6c8f36a)
+
+Cannot access gated repo for url https://huggingface.co/vinai/phobert-base-v2/resolve/main/model.safetensors.
+Access to model vinai/phobert-base-v2 is restricted. You must have access to it and be authenticated to access it. Please log in.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/Phobert_baseline.py", line 79, in <module>
+    model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME,num_labels = NUM_CLASSES)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/models/auto/auto_factory.py", line 471, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 4375, in from_pretrained
+    checkpoint_files, sharded_metadata = _get_resolved_checkpoint_files(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 721, in _get_resolved_checkpoint_files
+    and not has_file(pretrained_model_name_or_path, safe_weights_name, **has_file_kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/transformers/utils/hub.py", line 707, in has_file
+    raise OSError(
+OSError: vinai/phobert-base-v2 is a gated repository. Make sure to request access at https://huggingface.co/vinai/phobert-base-v2 and pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`.

@@ -1,0 +1,131 @@
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 197/197 [00:00<00:00, 23217.88it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                        | Status     |
+---------------------------+------------+-
+lm_head.dense.bias         | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.weight  | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.bias    | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.weight       | [38;5;208mUNEXPECTED[0m |
+lm_head.bias               | [38;5;208mUNEXPECTED[0m |
+classifier.dense.bias      | [31mMISSING[0m    |
+classifier.dense.weight    | [31mMISSING[0m    |
+classifier.out_proj.weight | [31mMISSING[0m    |
+classifier.out_proj.bias   | [31mMISSING[0m    |
+
+Notes:
+- [38;5;208mUNEXPECTED:[0m	[3mcan be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+- [31mMISSING:[0m	[3mthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+
+ Đang train giữ nguyên hay không yes
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 811.32it/s]
+Download complete:                                                                                                                       |  0.00B            
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.60it/s]
+Train Loss: 0.2786 | Val Loss: 0.2242 | Val Macro-F1: 0.8014
+
+ Đang train giữ nguyên hay không yes
+
+---- Epoch 2 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.44it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.57it/s]
+Train Loss: 0.1627 | Val Loss: 0.1990 | Val Macro-F1: 0.8529
+
+ Đang train giữ nguyên hay không yes
+
+---- Epoch 3 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.58it/s]
+Train Loss: 0.1260 | Val Loss: 0.2151 | Val Macro-F1: 0.8547
+
+ Đang train giữ nguyên hay không yes
+
+---- Epoch 4 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.51it/s]
+Train Loss: 0.0935 | Val Loss: 0.2257 | Val Macro-F1: 0.8702
+
+ Đang train giữ nguyên hay không yes
+
+---- Epoch 5 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.56it/s]
+Train Loss: 0.0760 | Val Loss: 0.2330 | Val Macro-F1: 0.8600
+
+=== BÁO CÁO ĐÁNH GIÁ CHI TIẾT ===
+              precision    recall  f1-score   support
+
+           0     0.9589    0.9589    0.9589       705
+           1     0.6866    0.6301    0.6571        73
+           2     0.9605    0.9677    0.9641       805
+
+    accuracy                         0.9482      1583
+   macro avg     0.8687    0.8522    0.8600      1583
+weighted avg     0.9472    0.9482    0.9476      1583
+[34m[1mwandb[0m: wandb.init() called while a run is active and reinit is set to 'default', so returning the previous run.
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 197/197 [00:00<00:00, 18968.73it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: vinai/phobert-base-v2
+Key                        | Status     |
+---------------------------+------------+-
+lm_head.dense.bias         | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.weight  | [38;5;208mUNEXPECTED[0m |
+lm_head.layer_norm.bias    | [38;5;208mUNEXPECTED[0m |
+lm_head.dense.weight       | [38;5;208mUNEXPECTED[0m |
+lm_head.bias               | [38;5;208mUNEXPECTED[0m |
+classifier.dense.bias      | [31mMISSING[0m    |
+classifier.dense.weight    | [31mMISSING[0m    |
+classifier.out_proj.weight | [31mMISSING[0m    |
+classifier.out_proj.bias   | [31mMISSING[0m    |
+
+Notes:
+- [38;5;208mUNEXPECTED:[0m	[3mcan be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+- [31mMISSING:[0m	[3mthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+
+
+ Đang train giữ nguyên hay không no
+
+---- Epoch 1 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.58it/s]
+Train Loss: 0.2880 | Val Loss: 0.2285 | Val Macro-F1: 0.7841
+
+ Đang train giữ nguyên hay không no
+
+---- Epoch 2 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.43it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.41it/s]
+Train Loss: 0.1712 | Val Loss: 0.2032 | Val Macro-F1: 0.8503
+
+ Đang train giữ nguyên hay không no
+
+---- Epoch 3 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:27<00:00,  5.42it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.55it/s]
+Train Loss: 0.1253 | Val Loss: 0.2098 | Val Macro-F1: 0.8677
+
+ Đang train giữ nguyên hay không no
+
+---- Epoch 4 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:28<00:00,  5.41it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.51it/s]
+Train Loss: 0.0954 | Val Loss: 0.2435 | Val Macro-F1: 0.8499
+
+ Đang train giữ nguyên hay không no
+
+---- Epoch 5 / 5 ---
+Training: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 477/477 [01:28<00:00,  5.42it/s]
+Evaluating: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████| 66/66 [00:02<00:00, 23.54it/s]
+Train Loss: 0.0776 | Val Loss: 0.2396 | Val Macro-F1: 0.8549
+
+=== BÁO CÁO ĐÁNH GIÁ CHI TIẾT ===
+              precision    recall  f1-score   support
+
+           0     0.9562    0.9603    0.9582       705
+           1     0.7049    0.5890    0.6418        73
+           2     0.9595    0.9702    0.9648       805
+
+    accuracy                         0.9482      1583
+   macro avg     0.8735    0.8398    0.8549      1583
+weighted avg     0.9463    0.9482    0.9470      1583

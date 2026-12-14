@@ -1,0 +1,10 @@
+Epoch 1 / 10 | loss 0.455 | test acc 0.8838| macro-F1 0.6029| avg_train_loss 0.455| avg_val_loss 11.313
+Epoch 2 / 10 | loss 0.272 | test acc 0.9027| macro-F1 0.7142| avg_train_loss 0.272| avg_val_loss 10.078
+Epoch 3 / 10 | loss 0.214 | test acc 0.9052| macro-F1 0.7470| avg_train_loss 0.214| avg_val_loss 9.208
+Epoch 4 / 10 | loss 0.17 | test acc 0.9071| macro-F1 0.7579| avg_train_loss 0.17| avg_val_loss 9.963
+Epoch 5 / 10 | loss 0.13 | test acc 0.9090| macro-F1 0.7586| avg_train_loss 0.13| avg_val_loss 9.939
+Epoch 6 / 10 | loss 0.096 | test acc 0.9071| macro-F1 0.7625| avg_train_loss 0.096| avg_val_loss 10.896
+Epoch 7 / 10 | loss 0.07 | test acc 0.9065| macro-F1 0.7556| avg_train_loss 0.07| avg_val_loss 12.833
+Epoch 8 / 10 | loss 0.052 | test acc 0.9109| macro-F1 0.7732| avg_train_loss 0.052| avg_val_loss 13.315
+Epoch 9 / 10 | loss 0.038 | test acc 0.9071| macro-F1 0.7809| avg_train_loss 0.038| avg_val_loss 14.563
+Epoch 10 / 10 | loss 0.026 | test acc 0.9103| macro-F1 0.7747| avg_train_loss 0.026| avg_val_loss 15.746

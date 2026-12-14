@@ -4,7 +4,7 @@ __pycache__/
 *.pt
 *.pth
 .ipynb_checkpoints/
-.venv/
+.venv
 
 data/type_txt/
 data/test/
