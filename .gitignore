@@ -3,6 +3,7 @@ data/raw/
 __pycache__/
 *.pt
 *.pth
+*.pkl
 .ipynb_checkpoints/
 .venv/
 
