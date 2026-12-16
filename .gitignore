@@ -1,5 +1,7 @@
 checkpoints/
 data/raw/
+data/processed/
+src/preprocessing/data/
 __pycache__/
 *.pt
 *.pth
