@@ -10,3 +10,4 @@ data/type_txt/
 data/test/
 data/train/
 data/validation/  
+data/processed
