@@ -89,3 +89,52 @@ tokens_gv = tokenizer.tokenize(segmented)
 ## 📁 FILES THAM CHIẾU
 - `src/preprocessing/EDA.ipynb` - Notebook chính (đang thêm cells)
 - `eda_critique_plan.md` - Kế hoạch chi tiết 5 trục
+
+
+## 2026-12-18 - Hoàn thành Preprocessing: Data Leakage
+
+### 1. Công việc hoàn thành
+
+Hoàn thành `src/preprocessing/split.py` với các chức năng:
+
+- `normalize_for_leakage()`: Chuẩn hóa câu phục vụ phát hiện leakage.
+- `analyze_internal_duplicates()`: Phân tích câu trùng lặp bên trong từng tập dữ liệu.
+- `analyze_cross_set_leakage()`: Phân tích leakage giữa Train, Validation và Test.
+- `remove_train_leakage()`: Loại bỏ các dòng leakage khỏi Train.
+
+### 2. Nguyên tắc xử lý dữ liệu
+
+- Thứ tự ưu tiên: Test → Validation → Train.
+- Sử dụng Exact Match sau chuẩn hóa.
+- Hỗ trợ chuẩn hóa ID ẩn danh thông qua `mask_id`.
+- Ghi nhận riêng các trường hợp xung đột sentiment và topic.
+- Chỉ loại bỏ dữ liệu trùng khỏi Train.
+- Không chỉnh sửa dữ liệu gốc hoặc xóa dữ liệu Validation/Test.
+
+### 3. Kiểm thử
+
+- `analyze_internal_duplicates()`: Các test đã PASS.
+- `analyze_cross_set_leakage()`: 9 sub-tests PASS.
+- `remove_train_leakage()`: 6 basic tests và 8 validation/edge-case tests PASS.
+- Kiểm tra tính toàn vẹn dữ liệu đầu vào: PASS.
+- Kiểm tra DataFrame rỗng và kiểu dữ liệu `mask_id`: PASS.
+
+Đã sửa expected value của `protected_norms_count` từ 5 thành 6 theo kết quả tính toán tập hợp.
+
+### 4. Thay đổi cấu trúc
+
+- Đổi tên `src/preprocessing/tokenize.py` thành `src/preprocessing/vn_tokenize.py` để tránh trùng tên và làm rõ chức năng.
+- Bổ sung `src/preprocessing/main.py`.
+- Bổ sung các file kiểm thử edge cases.
+
+### 5. Trạng thái hiện tại
+
+- EDA: Hoàn thành.
+- Text cleaning: Hoàn thành.
+- Vietnamese tokenization: Hoàn thành.
+- Data leakage analysis and removal: Hoàn thành.
+- Tiếp theo: Triển khai `src/datasets.py` cho BiLSTM và PhoBERT.
+
+### 6. Ghi chú
+
+Chưa triển khai Dataset, DataLoader hoặc chuyển đổi dữ liệu đầu vào cho mô hình trong phiên này.
