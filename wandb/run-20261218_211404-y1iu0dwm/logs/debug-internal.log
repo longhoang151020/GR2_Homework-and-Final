@@ -1,0 +1,15 @@
+{"time":"2026-12-18T21:14:04.58147477+07:00","level":"INFO","msg":"wandb-core"}
+{"time":"2026-12-18T21:14:04.581545586+07:00","level":"INFO","msg":"stream: starting","core version":"0.31.3"}
+{"time":"2026-12-18T21:14:04.581825025+07:00","level":"INFO","msg":"stream: created new stream","id":"y1iu0dwm"}
+{"time":"2026-12-18T21:14:04.581900259+07:00","level":"INFO","msg":"handler: started"}
+{"time":"2026-12-18T21:14:04.581915591+07:00","level":"INFO","msg":"stream: started"}
+{"time":"2026-12-18T21:14:04.581942765+07:00","level":"INFO","msg":"writer: started","stream_id":"y1iu0dwm"}
+{"time":"2026-12-18T21:14:04.581935662+07:00","level":"INFO","msg":"sender: started"}
+{"time":"2026-12-18T21:14:14.592643852+07:00","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.forge.coreweave.com/graphql\": dial tcp: lookup api.forge.coreweave.com on 127.0.0.53:53: read udp 127.0.0.1:36540->127.0.0.53:53: i/o timeout"}
+{"time":"2026-12-18T21:14:19.976990252+07:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-12-18T21:14:19.978145456+07:00","level":"INFO","msg":"filestream: sending request","total_files":2,"console_offset":0,"console_lines":23,"uploaded_len":5,"complete":true,"exit_code":1}
+{"time":"2026-12-18T21:14:20.386787757+07:00","level":"INFO","msg":"filestream: request sent","status":"200 OK"}
+{"time":"2026-12-18T21:14:20.387188914+07:00","level":"INFO","msg":"stream: finishing up"}
+{"time":"2026-12-18T21:14:20.3872218+07:00","level":"INFO","msg":"handler: closed"}
+{"time":"2026-12-18T21:14:20.387282634+07:00","level":"INFO","msg":"sender: closed"}
+{"time":"2026-12-18T21:14:20.387297153+07:00","level":"INFO","msg":"stream: all finished"}

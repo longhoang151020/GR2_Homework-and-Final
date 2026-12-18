@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 45, in <module>
+    train,val,_ = load_data()
+                  ^^^^^^^^^^^
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/features/load_data.py", line 11, in load_data
+    train = pd.read_csv(DATA_DIR / "train.csv")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 873, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 300, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1645, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1904, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/pandas/io/common.py", line 930, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/sudent_feedback_sentiment/data/processed/train.csv'

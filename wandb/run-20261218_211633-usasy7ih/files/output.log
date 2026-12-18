@@ -1,0 +1,16 @@
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 11977.53it/s]
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 915.61it/s]
+Download complete:                                                                                                                       |  0.00B            
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:31<00:00,  4.65it/s][0m
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 19.50it/s][0m
+Traceback (most recent call last):██████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:31<00:00,  4.96it/s][0m
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 124, in <module>
+    save_checkpoint(
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/checkpoints/save_checkpoint.py", line 20, in save_checkpoint
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+  File "<frozen os>", line 215, in makedirs
+  File "<frozen os>", line 225, in makedirs
+PermissionError: [Errno 13] Permission denied: '/checkpoints'

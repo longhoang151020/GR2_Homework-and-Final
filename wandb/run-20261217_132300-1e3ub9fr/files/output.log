@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 47, in <module>
+    train_dataset = SentimentPhoBert(train["sentence"],train["sentiment"],tokenizer,MAX_LEN)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: SentimentPhoBert.__init__() takes from 3 to 4 positional arguments but 5 were given

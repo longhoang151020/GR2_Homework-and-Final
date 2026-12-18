@@ -1,0 +1,16 @@
+{
+  "os":  "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.11.15",
+  "startedAt":  "2026-12-18T14:14:04.565823Z",
+  "program":  "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py",
+  "codePath":  "src/models/phobert.py",
+  "codePathLocal":  "src/models/phobert.py",
+  "git":  {
+    "remote":  "git@github.com:longhoang151020/student-feedback-sentiment.git",
+    "commit":  "e4e5568893b58ddc5f4f60306538c41897210a36"
+  },
+  "root":  "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment",
+  "host":  "localhost",
+  "executable":  "/home/thanh/miniconda3/envs/pytorch_env/bin/python",
+  "writerId":  "01a28980-ba25-7932-ad73-0a5c5420b4c4"
+}

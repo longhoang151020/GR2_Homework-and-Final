@@ -1,0 +1,10 @@
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 10199.51it/s]
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 1479.34it/s]
+Training:   0%|[38;2;42;125;77m                                                                                                                      [0m| 0/705 [00:00<?, ?it/s][0m
+Traceback (most recent call last):                                                                                              |  0.00B /  0.00B            
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 86, in <module>                                   [0m| 0/705 [00:00<?, ?it/s][0m
+    predictions = torch.argmax(logits, dim=1)
+                               ^^^^^^
+NameError: name 'logits' is not defined

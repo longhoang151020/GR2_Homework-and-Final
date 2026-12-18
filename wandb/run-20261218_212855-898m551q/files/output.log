@@ -1,0 +1,65 @@
+Loading weights: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 199/199 [00:00<00:00, 11419.40it/s]
+
+---- Epoch 1 / 5 ---
+Fetching 8 files: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 8/8 [00:00<00:00, 778.89it/s]
+Download complete:                                                                                                                       |  0.00B            
+Reconstruction complete: |                                                                                                      |  0.00B /  0.00B            
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:39<00:00,  4.43it/s][0m
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 18.92it/s][0m
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:39<00:00,  4.42it/s][0m
+Đang Checkpoint
+Best Macro-F1 updated: 0.8697
+
+Train Loss: 0.5402 | Val Loss: 0.4834 | Train Marco-F1: 0.7596 | Val Macro-F1: 0.8697
+
+---- Epoch 2 / 5 ---
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 18.83it/s][0m
+
+Train Loss: 0.4124 | Val Loss: 0.5546 | Train Marco-F1: 0.8515 | Val Macro-F1: 0.8595
+
+---- Epoch 3 / 5 ---
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:40<00:00,  4.40it/s][0m
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 19.16it/s][0m
+
+Train Loss: 0.3173 | Val Loss: 0.6075 | Train Marco-F1: 0.8922 | Val Macro-F1: 0.8595
+
+---- Epoch 4 / 5 ---
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:33<00:00,  4.60it/s][0m
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 18.74it/s][0m
+Đang Checkpoint
+Best Macro-F1 updated: 0.8720
+
+Train Loss: 0.2549 | Val Loss: 0.6398 | Train Marco-F1: 0.9207 | Val Macro-F1: 0.8720
+
+---- Epoch 5 / 5 ---
+Training: 100%|[38;2;42;125;77m████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 705/705 [02:40<00:00,  4.39it/s][0m
+ĐÁNH GIÁ: 100%|[38;2;42;100;105m██████████████████████████████████████████████████████████████████████████████████████████████████████████████[0m| 99/99 [00:05<00:00, 18.82it/s][0m
+
+Train Loss: 0.2014 | Val Loss: 0.5994 | Train Marco-F1: 0.9378 | Val Macro-F1: 0.8711
+
+=== BÁO CÁO ĐÁNH GIÁ CHI TIẾT ===
+              precision    recall  f1-score   support
+
+           0     0.9477    0.9773    0.9623       705
+           1     0.7541    0.6301    0.6866        73
+           2     0.9707    0.9585    0.9646       795
+
+    accuracy                         0.9517      1573
+   macro avg     0.8908    0.8553    0.8711      1573
+weighted avg     0.9504    0.9517    0.9506      1573
+Traceback (most recent call last):
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py", line 152, in <module>
+    print(classification_report(val_targets, val_preds, digits=4))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/evaluate.py", line 66, in plot_macro_f1
+    plt.show()
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/matplotlib/pyplot.py", line 646, in show
+    return _get_backend_mod().show(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/matplotlib/backend_bases.py", line 3710, in show
+    cls.mainloop()
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/site-packages/matplotlib/backends/_backend_tk.py", line 583, in start_main_loop
+    first_manager.window.mainloop()
+  File "/home/thanh/miniconda3/envs/pytorch_env/lib/python3.11/tkinter/__init__.py", line 1504, in mainloop
+    self.tk.mainloop(n)
+KeyboardInterrupt

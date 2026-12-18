@@ -1,0 +1,50 @@
+_wandb:
+    value:
+        cli_version: 0.31.3
+        e:
+            01a282ab-18a2-7987-b51f-2036f2a3faf6:
+                codePath: src/models/phobert.py
+                codePathLocal: src/models/phobert.py
+                email: thanhlephuoc0202@gmail.com
+                executable: /home/thanh/miniconda3/envs/pytorch_env/bin/python
+                git:
+                    commit: e4e5568893b58ddc5f4f60306538c41897210a36
+                    remote: git@github.com:longhoang151020/student-feedback-sentiment.git
+                host: localhost
+                os: Linux-7.0.0-44-generic-x86_64-with-glibc2.39
+                program: /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py
+                python: CPython 3.11.15
+                root: /mnt/data/sudent_feedback_sentiment/student-feedback-sentiment
+                startedAt: "2026-12-17T06:23:00.761880Z"
+                writerId: 01a282ab-18a2-7987-b51f-2036f2a3faf6
+        m: []
+        python_version: 3.11.15
+        t:
+            "1":
+                - 1
+                - 5
+                - 11
+                - 49
+                - 53
+            "2":
+                - 1
+                - 5
+                - 11
+                - 49
+                - 53
+            "3":
+                - 13
+                - 16
+            "4": 3.11.15
+            "5": 0.31.3
+            "6": 5.26.0
+            "12": 0.31.3
+            "13": linux-x86_64
+architecture:
+    value: PhoBert
+batch_size:
+    value: 8
+epochs:
+    value: 10
+learning_rate:
+    value: 1e-05

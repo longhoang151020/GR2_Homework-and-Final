@@ -96,7 +96,7 @@ class TestSentimentPhoBertLogic(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         try:
-            import src.preprocessing.Phobert_sentiment as mod
+            import src.preprocessing.Phobert_sentimentdataset as mod
         except (ImportError, OSError) as e:
             raise unittest.SkipTest(f"Không import được Phobert_sentiment: {type(e).__name__}: {e}")
         cls.mod = mod
@@ -178,7 +178,7 @@ class TestSentimentPhoBertRealTokenizer(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         try:
-            import src.preprocessing.Phobert_sentiment as mod
+            import src.preprocessing.Phobert_sentimentdataset as mod
             probe = mod.SentimentPhoBert(["xin chào"], [0])
         except (ImportError, OSError) as e:
             raise unittest.SkipTest(
@@ -338,7 +338,7 @@ class TestRealData(unittest.TestCase):
 
     def test_phobert_all_items_valid(self):
         try:
-            import src.preprocessing.Phobert_sentiment as mod
+            import src.preprocessing.Phobert_sentimentdataset as mod
             ds = mod.SentimentPhoBert(self.val_texts, self.val_labels)
         except (ImportError, OSError, TypeError) as e:
             self.skipTest(f"Không tạo được SentimentPhoBert: {type(e).__name__}: {e}")

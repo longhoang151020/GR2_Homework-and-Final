@@ -2,16 +2,16 @@ from transformers import AutoTokenizer
 from torch.utils.data import Dataset
 import torch
 
-MODEL_NAME  = "vinai/phobert-base-v2"
+
 MAX_LEN = 33 
 
 
-class SentimentPhoBert(Dataset):
-    def __init__(self,texts,labels, max_len = MAX_LEN):
+class SentimentPhoBertDataset(Dataset):
+    def __init__(self,texts,labels,tokenizer, max_len = MAX_LEN):
         self.texts = texts
         self.labels = labels
         self.max_len = max_len
-        self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+        self.tokenizer = tokenizer
 
     def __len__(self):
         return len(self.texts)

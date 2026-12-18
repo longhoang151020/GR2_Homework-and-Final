@@ -1,0 +1,44 @@
+{
+  "os":  "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "python":  "CPython 3.11.15",
+  "startedAt":  "2026-12-18T16:13:21.279719Z",
+  "program":  "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment/src/models/phobert.py",
+  "codePath":  "src/models/phobert.py",
+  "codePathLocal":  "src/models/phobert.py",
+  "git":  {
+    "remote":  "git@github.com:longhoang151020/student-feedback-sentiment.git",
+    "commit":  "e4e5568893b58ddc5f4f60306538c41897210a36"
+  },
+  "email":  "thanhlephuoc0202@gmail.com",
+  "root":  "/mnt/data/sudent_feedback_sentiment/student-feedback-sentiment",
+  "host":  "localhost",
+  "executable":  "/home/thanh/miniconda3/envs/pytorch_env/bin/python",
+  "cpu_count":  12,
+  "cpu_count_logical":  16,
+  "gpu":  "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "gpu_count":  1,
+  "disk":  {
+    "/":  {
+      "total":  "48891670528",
+      "used":  "41283108864"
+    }
+  },
+  "memory":  {
+    "total":  "16474730496"
+  },
+  "cpu":  {
+    "model":  "12th Gen Intel(R) Core(TM) i5-12500H"
+  },
+  "gpu_nvidia":  [
+    {
+      "name":  "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "memoryTotal":  "4294967296",
+      "cudaCores":  2560,
+      "architecture":  "Ampere",
+      "uuid":  "GPU-da81837c-0d04-a494-b898-e84b8f796fba",
+      "pciBusId":  "00000000:01:00.0"
+    }
+  ],
+  "cudaVersion":  "13.2",
+  "writerId":  "01a289ed-ee11-7339-a898-b28342b8220d"
+}
