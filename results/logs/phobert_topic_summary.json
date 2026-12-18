@@ -1,0 +1,64 @@
+{
+  "model_type": "phobert",
+  "task_mode": "topic",
+  "exp_name": "phobert_topic",
+  "best_epoch": 4,
+  "best_val_loss": 0.3318249654833867,
+  "total_epochs_trained": 7,
+  "final_train_loss": 0.26003625092179394,
+  "final_val_loss": 0.3602006059102338,
+  "final_val_sentiment_acc": 0.0,
+  "final_val_topic_acc": 0.8894504106127605,
+  "config": {
+    "general": {
+      "seed": 42,
+      "epochs": 10,
+      "batch_size": 8,
+      "exp_name": "phobert_topic",
+      "data_dir": "data",
+      "results_dir": "results",
+      "resume_from": null
+    },
+    "model": {
+      "model_type": "phobert",
+      "model_name": "vinai/phobert-base",
+      "use_fast_tokenizer": false,
+      "num_sentiment_classes": 3,
+      "num_topic_classes": 4,
+      "dropout": 0.1,
+      "pooling_strategy": "cls",
+      "freeze_encoder": false,
+      "task_mode": "topic"
+    },
+    "optimizer": {
+      "learning_rate": 2e-05,
+      "encoder_learning_rate": 2e-06,
+      "head_learning_rate": 2e-05,
+      "weight_decay": 0.01
+    },
+    "loss": {
+      "sentiment_weight": 1.0,
+      "topic_weight": 1.0
+    },
+    "training": {
+      "early_stopping": true,
+      "patience": 3,
+      "max_grad_norm": 1.0,
+      "gradient_accumulation_steps": 2,
+      "scheduler": {
+        "enabled": true,
+        "factor": 0.5,
+        "patience": 2,
+        "min_lr": 1e-07
+      }
+    },
+    "hardware": {
+      "device": "cuda",
+      "num_workers": 4,
+      "mixed_precision": true
+    },
+    "sequence": {
+      "max_len": 256
+    }
+  }
+}
