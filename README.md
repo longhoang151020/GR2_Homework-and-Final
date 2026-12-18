@@ -373,7 +373,58 @@ Test metrics:
 - `bilstm_multitask_test_metrics.json`
 - `phobert_multitask_test_metrics.json`
 
-## 12. Limitations and Future Work
+## 12. Local Demo (Streamlit)
+
+Chạy ứng dụng demo local với Streamlit để dự đoán Sentiment và Topic trên câu tiếng Việt.
+
+### Chạy Local Demo
+
+```bash
+# Cài đặt dependencies
+pip install -r requirements.txt
+
+# Chạy Streamlit
+streamlit run app/app.py
+```
+
+### Tính năng
+
+- **Model selector:** Chọn giữa BiLSTM và PhoBERT.
+- **Nhập câu tiếng Việt:** Nhập phản hồi sinh viên vào text area.
+- **Hiển thị kết quả:** Sentiment (Negative/Neutral/Positive) và Topic (Lecturer/Program/Facilities/Others).
+- **Confidence và probabilities:** Hiển thị độ tin cậy và phân bố xác suất của mỗi lớp.
+- **Thông tin model:** Số tham số, kiến trúc, device, vocab size...
+- **Cache model:** Model được cache bằng `@st.cache_resource` để tránh load lại mỗi lần dự đoán.
+- **Dự đoán hàng loạt:** Tải lên file CSV chứa cột `sentence` để dự đoán nhiều câu cùng lúc.
+
+### Lưu ý
+
+- BiLSTM (~3.9M params) chạy tốt trên CPU.
+- PhoBERT (~135M params) khuyến nghị chạy trên GPU (RTX 3050 4GB+).
+- Checkpoint PhoBERT lớn (~1.6GB), cần thời gian nạp lần đầu.
+
+---
+
+## 13. Limitations and Future Work
+
+### Limitations
+
+- Class imbalance affects Neutral sentiment and Others topic classification.
+- Single-task Ablation runs were interrupted before reaching the configured maximum epochs.
+- PhoBERT has substantially more parameters and higher computational requirements than BiLSTM.
+- Results are based on one experimental seed.
+
+### Future Work
+
+- Improve minority-class performance using class weighting or sampling strategies.
+- Repeat experiments with multiple random seeds.
+- Investigate task-specific representations and loss weighting.
+- Optimize inference latency and memory usage.
+- Improve deployment and user-facing inference interface.
+
+---
+
+## 14. License
 
 ### Limitations
 
