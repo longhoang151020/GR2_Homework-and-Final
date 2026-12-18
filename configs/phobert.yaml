@@ -1,10 +1,11 @@
 # PhoBERT Configuration
 # Cấu hình experiment cho PhoBERT Multi-task Learning (Sentiment + Topic)
+# RTX 3050 4GB VRAM optimized
 
 general:
   seed: 42
   epochs: 10
-  batch_size: 16
+  batch_size: 8  # Giảm batch size cho VRAM 4GB
   exp_name: "phobert_multitask"
   data_dir: "data"
   results_dir: "results"
@@ -19,6 +20,7 @@ model:
   dropout: 0.1
   pooling_strategy: "cls"  # "cls", "mean", hoặc "max"
   freeze_encoder: false  # False = fine-tune toàn bộ encoder
+  task_mode: "multitask"  # "multitask", "sentiment", hoặc "topic"
 
 optimizer:
   learning_rate: 2e-5  # Learning rate cho classification heads
@@ -34,6 +36,7 @@ training:
   early_stopping: true
   patience: 3
   max_grad_norm: 1.0
+  gradient_accumulation_steps: 2  # Accumulate gradients để mô phỏng batch_size=16
   scheduler:
     enabled: true
     factor: 0.5
@@ -41,8 +44,9 @@ training:
     min_lr: 1e-7
 
 hardware:
-  device: "cpu"  # "cuda" hoặc "cpu"
+  device: "cuda"  # "cuda" hoặc "cpu"
   num_workers: 4
+  mixed_precision: true  # Bật mixed precision (FP16) cho GPU
 
 sequence:
   max_len: 256  # null = không truncate, dùng dynamic padding
