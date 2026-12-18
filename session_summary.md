@@ -1,140 +1,193 @@
 # TÓM TẮT TIẾN ĐỘ SESSION - UIT-VSFC EDA
 
-**Ngày**: 2026-12-15  
-**Project**: Sentiment Analysis UIT-VSFC (BiLSTM + PhoBERT)  
-**Phase**: EDA Verification (Trục 3, 4, 5) - Đang thực hiện
+**Ngày**: 2026-12-18
+**Project**: Sentiment Analysis UIT-VSFC (BiLSTM + PhoBERT)
+**Phase**: Model Development Complete - Pipeline End-to-End
 
 ---
 
-## ✅ ĐÃ HOÀN THÀNH
+## ✅ ĐÃ HOÀN THÀNH (Phiên làm việc 2026-12-18)
 
-### 1. Đọc & Phân tích EDA.ipynb gốc
-- Hiểu rõ 5 trục vấn đề từ Captain
-- Trục 1 & 2: **Đã xong** trong EDA (Cell 26, 31) - dedup, leakage, normalize_for_leakage()
+### 1. Xây dựng Pipeline Hoàn Chỉnh (7 Chặng)
 
-### 2. Trục 3 - Cell 3A: PhoBERT Tokenizer Test
-**Vị trí**: Sau Cell 15, trước markdown "Tổng kết EDA"
+| Chặng | File(s) | Nội dung chính | Status |
+|-------|---------|----------------|--------|
+| **1. Dataset** | `src/datasets.py` | BiLSTMDataset & PhoBERTDataset, validation đầy đủ (columns, missing, label domains, index validation int/numpy.int64, loại bool) | ✅ PASS |
+| **2. Collator** | `src/collators.py` | BiLSTMCollator (pad=0), PhoBERTCollator (pad_token_id=1), dynamic padding, attention_mask, factory function | ✅ PASS |
+| **3. BiLSTM Model** | `src/models/bilstm.py` | Embedding(256) → BiLSTM(2 layers, bidirectional, hidden=256) → Shared repr(512) → 2 Heads (Sentiment 3, Topic 4), ~3.9M params | ✅ PASS |
+| **4. PhoBERT Model** | `src/models/phobert.py` | Load vinai/phobert-base (use_fast=False), 3 pooling (cls/mean/max), freeze_encoder + gradual unfreeze, ~135M params | ✅ PASS |
+| **5. Training** | `src/train.py` | Full pipeline: config YAML, DataLoader, Model, Optimizer (AdamW, 2 LR groups cho PhoBERT), Scheduler, Loss (λₛLₛ+λₜLₜ), checkpoint save/load, early stopping, history tracking | ✅ PASS |
+| **6. Evaluation** | `src/evaluate.py` | Metrics (Acc, Macro F1/P/R per-class), Confusion matrix, Classification report, Plotting (CM, history curves), Save results to JSON/PNG | ✅ PASS |
+| **7. Config & Results** | `configs/bilstm.yaml`, `configs/phobert.yaml` | 2 configs riêng (BiLSTM: epochs=30, LR=1e-3; PhoBERT: epochs=10, encoder_LR=2e-6, head_LR=2e-5), Results structure tự tạo (checkpoints/, figures/, tables/, logs/) | ✅ PASS |
 
-**Code đã chạy**:
-```python
-tokenizer = AutoTokenizer.from_pretrained("vinai/phobert-base")
-tokens_person = tokenizer.tokenize("<person>")
-segmented = underthesea.word_tokenize("cô giảng_viên dạy rất hay", format="text")
-tokens_gv = tokenizer.tokenize(segmented)
+### 2. Kiểm Tra Toàn Bộ (All 7 Stages PASS)
+
+| Stage | Kết quả | Bằng chứng chính |
+|-------|---------|------------------|
+| 1. Data & EDA | PASS | 11426/1583/3166 samples, 0 missing, labels valid, 0 cross-set leakage |
+| 2. Preprocessing | PASS | Tất cả functions + edge cases tested (clean, tokenize, split, leakage removal) |
+| 3. Dataset & Collator | PASS | Output format đúng, dynamic padding, attention_mask, index validation |
+| 4. Models | PASS | Forward, gradients, pooling strategies, freeze/unfreeze all work |
+| 5. Training | PASS | 2 epochs BiLSTM: Val Loss 0.696→0.648, checkpoint save/load verified |
+| 6. Evaluation | PASS | Test: Sentiment Acc 89.1%, Topic Acc 86.8%, plots saved |
+| 7. Integration | PASS | End-to-end 2 epochs + eval + checkpoint cycle hoàn toàn chạy được |
+
+### 3. Kết Quả Model BiLSTM (Checkpoint Epoch 2)
+
+| Task | Accuracy | Macro F1 | Note |
+|------|----------|----------|------|
+| **Sentiment** (3 classes) | **89.10%** | 67.32% | Neutral thấp (18.96%) do ít sample (167) |
+| **Topic** (4 classes) | **86.83%** | 74.49% | Others thấp (41.60%) do ít sample (159) |
+
+### 4. Git Commits (7 commits pushed to origin/Duwcs/Pre-Eda)
+
+| Commit | Hash | Message |
+|--------|------|---------|
+| 1 | `68088a73` | Chặng 2: Collators |
+| 2 | `7894e3ed` | Chặng 1: Datasets |
+| 3 | `6b8ba21e` | Chặng 3: BiLSTM Model |
+| 4 | `c1a29c3c` | Chặng 4: PhoBERT Model |
+| 5 | `ec492001` | Chặng 5: Training Pipeline |
+| 6 | `abab7430` | Chặng 6: Evaluation Script |
+| 7 | `41c09767` | Chặng 6-7: Configs & Results |
+
+### 5. Cấu Trúc Kết Quả Tự Động
+
+```
+results/
+├── checkpoints/
+│   ├── bilstm/ (bilstm_best.pt, bilstm_latest.pt)
+│   └── phobert/
+├── figures/ (confusion matrices, training history)
+├── tables/ (metrics JSON, classification reports)
+└── logs/ (config YAML, history JSON, summary)
 ```
 
-**Kết quả quan trọng**:
-| Input | Tokens | Note |
-|-------|--------|------|
-| `<person>` | `['per@@', 'son']` | 2 subword tiếng Anh vô nghĩa |
-| `giảng_viên` | `['giảng_viên']` | **1 token duy nhất** - có sẵn trong vocab PhoBERT! |
+---
 
-**Kết luận**: `giảng_viên` **tận dụng pretrain embedding tối đa**, `<person>` thì KHÔNG.
+## 📋 LỊCH SỬ PHIÊN TRƯỚC (2026-12-15 → 2026-12-17)
 
-### 3. Quyết định đã đồng thuận
-| Vấn đề | Quyết định |
-|--------|------------|
-| `wzjwz*` → ? | `"giảng_viên"` (VN word, không OOV) |
-| `doubledot` (::) | PhoBERT: giữ nguyên (ngữ pháp); BiLSTM: xóa |
-| BiLSTM level | `word` (underthesea word_tokenize) |
-| Truncate | Head + Tail (giữ vế sau "nhưng/tuy nhiên") |
+### EDA Verification (Trục 1-5)
+- ✅ Trục 1 & 2: Dedup, leakage, normalize_for_leakage() - Done
+- ✅ Trục 3A: PhoBERT tokenizer test - `giảng_viên` 1 token, `<person>` 2 subword vô nghĩa
+- ✅ Quyết định: `wzjwz*` → `giảng_viên`, `doubledot` PhoBERT giữ/BiLSTM xóa, BiLSTM level=word, Truncate Head+Tail
+
+### Preprocessing (Hoàn thành trước phiên này)
+- `src/preprocessing/split.py`: normalize_for_leakage, analyze_internal_duplicates, analyze_cross_set_leakage, remove_train_leakage
+- `src/preprocessing/vn_tokenize.py`: segment_text, build_vocabulary, tokenize_bilstm, tokenize_phobert
+- Test coverage: 100% functions + edge cases
 
 ---
 
-## 🔄 ĐANG THỰC HIỆN - TRỤC 3 TIẾP THEO
+## 🎯 NEXT STEPS (Khi có GPU)
 
-### Cell 3B: Sample doubledot & colon* (Đang chờ Captain chạy)
-**Mục đích**: 
-- Xem 15 câu `doubledot` → xác nhận là dấu hai chấm ngữ pháp
-- Xem 15 câu `colon*` → kiểm tra mapping cảm xúc
-
-**Pseudocode đã gửi**: Lọc `str.contains(r':{2,}')` và `str.contains(r'\bcolon[a-z]+\b')`, in 15 sample each.
-
----
-
-## 📋 KẾ HOẠCH CÒN LẠI (EDA Verification)
-
-### Trục 3 (Preprocessing Bias)
-| Cell | Nội dung | Status |
-|------|----------|--------|
-| 3A | PhoBERT tokenizer test | ✅ Done |
-| 3B | Sample doubledot & colon* | ⏳ Đang làm |
-| 3C | Ablation clean_phobert vs clean_bilstm trên val | ⏳ Chờ |
-
-### Trục 4 (Phân phối & Spurious Correlation)
-| Cell | Nội dung |
-|------|----------|
-| 4A | Boxplot độ dài theo sentiment (0,1,2) |
-| 4B | Boxplot độ dài theo topic (0,1,2,3) |
-| 4C | Sample 13 câu positive/facility + positive/training_program |
-| 4D | TF-IDF / Log-odds ratio per sentiment (underthesea + stopwords VN) |
-| 4E | Histogram zoom [0, 60] |
-
-### Trục 5 (Tính hợp lệ kết luận)
-| Cell | Nội dung |
-|------|----------|
-| 5A | Noise check trên val_df & test_df (uppercase, emoji, wzjwz, colon, doubledot) |
-| 5B | Variance Macro F1 bootstrap 1000 lần (quantify risk 73 neutral samples) |
+1. **Train đầy đủ BiLSTM**: `device: "cuda"` trong configs/bilstm.yaml → 30 epochs
+2. **Train đầy đủ PhoBERT**: `device: "cuda"` trong configs/phobert.yaml → 10 epochs
+3. **So sánh 2 models**: Metrics, confusion matrices, training curves
+4. **Error analysis**: Neutral sentiment, Others topic - cần augment/data balancing
+5. **Hyperparameter tuning**: Loss weights, LR, pooling strategy, max_len
 
 ---
 
-## 🎯 NEXT STEP
-
-1. Captain chạy **Cell 3B** → gửi output
-2. Tôi review → pseudocode **Cell 3C** (ablation)
-3. Tiếp tục Trục 4, 5 lần lượt
+## 📁 FILES THAM CHIẾU MỚI
+- `src/datasets.py`, `src/collators.py`, `src/models/bilstm.py`, `src/models/phobert.py`
+- `src/train.py`, `src/evaluate.py`
+- `configs/bilstm.yaml`, `configs/phobert.yaml`
+- `results/checkpoints/bilstm/bilstm_best.pt` (epoch 2, val_loss=0.6477)
 
 ---
 
-## 📁 FILES THAM CHIẾU
-- `src/preprocessing/EDA.ipynb` - Notebook chính (đang thêm cells)
-- `eda_critique_plan.md` - Kế hoạch chi tiết 5 trục
+## ⚠️ LƯU Ý QUAN TRỌNG
+- **Môi trường hiện tại**: CPU only (CUDA not available) - BiLSTM ~35s/epoch, PhoBERT ~5-10p/epoch
+- **Để chạy GPU**: Chỉ cần đổi `"device": "cuda"` trong configs/*.yaml
+- **Class imbalance**: Neutral (sentiment) và Others (topic) có F1 thấp do support ít → cân nhắc weighted loss hoặc oversampling
 
+## Ablation Study: Multi-task Learning
 
-## 2026-12-18 - Hoàn thành Preprocessing: Data Leakage
+### 1. Mục tiêu
 
-### 1. Công việc hoàn thành
+Đánh giá ảnh hưởng của Multi-task Learning đối với hai nhiệm vụ:
+- Sentiment Classification: 3 classes.
+- Topic Classification: 4 classes.
 
-Hoàn thành `src/preprocessing/split.py` với các chức năng:
+So sánh PhoBERT Multi-task với hai mô hình Single-task.
 
-- `normalize_for_leakage()`: Chuẩn hóa câu phục vụ phát hiện leakage.
-- `analyze_internal_duplicates()`: Phân tích câu trùng lặp bên trong từng tập dữ liệu.
-- `analyze_cross_set_leakage()`: Phân tích leakage giữa Train, Validation và Test.
-- `remove_train_leakage()`: Loại bỏ các dòng leakage khỏi Train.
+### 2. Thiết kế thực nghiệm
 
-### 2. Nguyên tắc xử lý dữ liệu
+| Experiment | Task Mode | Model |
+|---|---|---|
+| Baseline | Multi-task | PhoBERT |
+| Experiment 1 | Sentiment-only | PhoBERT |
+| Experiment 2 | Topic-only | PhoBERT |
 
-- Thứ tự ưu tiên: Test → Validation → Train.
-- Sử dụng Exact Match sau chuẩn hóa.
-- Hỗ trợ chuẩn hóa ID ẩn danh thông qua `mask_id`.
-- Ghi nhận riêng các trường hợp xung đột sentiment và topic.
-- Chỉ loại bỏ dữ liệu trùng khỏi Train.
-- Không chỉnh sửa dữ liệu gốc hoặc xóa dữ liệu Validation/Test.
+Các yếu tố được giữ cố định:
+- Dataset và preprocessing.
+- Train/Validation split.
+- Pretrained model: vinai/phobert-base.
+- Random seed: 42.
+- Pooling: CLS.
+- Max sequence length: 256.
+- Batch size: 8.
+- Gradient accumulation: 2.
+- Mixed precision: FP16.
+- Encoder learning rate: 2e-6.
+- Head learning rate: 2e-5.
+- Weight decay: 0.01.
+- Dropout: 0.1.
 
-### 3. Kiểm thử
+Single-task chỉ tính loss trên task tương ứng.
+Multi-task sử dụng weighted sum loss.
 
-- `analyze_internal_duplicates()`: Các test đã PASS.
-- `analyze_cross_set_leakage()`: 9 sub-tests PASS.
-- `remove_train_leakage()`: 6 basic tests và 8 validation/edge-case tests PASS.
-- Kiểm tra tính toàn vẹn dữ liệu đầu vào: PASS.
-- Kiểm tra DataFrame rỗng và kiểu dữ liệu `mask_id`: PASS.
+Early stopping theo validation loss của task đang huấn luyện.
 
-Đã sửa expected value của `protected_norms_count` từ 5 thành 6 theo kết quả tính toán tập hợp.
+### 3. Validation Results
 
-### 4. Thay đổi cấu trúc
+| Metric | Multi-task | Sentiment-only | Topic-only |
+|---|---:|---:|---:|
+| Validation Loss | 0.5386 | 0.2337 | 0.3318 |
+| Sentiment Macro F1 | 0.8461 | 0.8228 | N/A |
+| Topic Macro F1 | 0.7968 | N/A | 0.7930 |
+| Best Epoch | 8 | 4 | 4 |
 
-- Đổi tên `src/preprocessing/tokenize.py` thành `src/preprocessing/vn_tokenize.py` để tránh trùng tên và làm rõ chức năng.
-- Bổ sung `src/preprocessing/main.py`.
-- Bổ sung các file kiểm thử edge cases.
+Validation samples: 1,583.
 
-### 5. Trạng thái hiện tại
+### 4. Phân tích
 
-- EDA: Hoàn thành.
-- Text cleaning: Hoàn thành.
-- Vietnamese tokenization: Hoàn thành.
-- Data leakage analysis and removal: Hoàn thành.
-- Tiếp theo: Triển khai `src/datasets.py` cho BiLSTM và PhoBERT.
+Multi-task Learning đạt kết quả cao hơn Single-task trên cả hai nhiệm vụ:
 
-### 6. Ghi chú
+- Sentiment Macro F1 tăng 2.33 percentage points.
+- Topic Macro F1 tăng 0.38 percentage points.
 
-Chưa triển khai Dataset, DataLoader hoặc chuyển đổi dữ liệu đầu vào cho mô hình trong phiên này.
+Kết quả cho thấy Multi-task Learning có lợi thế trong thực nghiệm này, đặc biệt đối với Sentiment Classification.
+
+Chưa quan sát thấy Negative Transfer trên hai chỉ số Macro F1 được đánh giá.
+
+### 5. Hạn chế thực nghiệm
+
+- Baseline Multi-task hoàn thành 10 epochs.
+- Hai thí nghiệm Single-task chỉ chạy được 7/10 epochs.
+- Quá trình Single-task bị gián đoạn bởi lỗi Provider API, không phải Early Stopping.
+- Best checkpoint của cả hai Single-task được ghi nhận tại epoch 4.
+- Vì vậy, kết quả Single-task được sử dụng để so sánh dựa trên best checkpoint hiện có, nhưng quá trình huấn luyện chưa hoàn tất theo cấu hình ban đầu.
+- Chỉ sử dụng Validation Set để so sánh Ablation.
+- Test Set không được sử dụng để lựa chọn mô hình hoặc điều chỉnh hyperparameters.
+
+### 6. Validation Artifacts
+
+Các file metrics được lưu tại `results/tables/`:
+
+- `phobert_multitask_validation_metrics.json`
+- `phobert_sentiment_validation_metrics.json`
+- `phobert_topic_validation_metrics.json`
+
+Checkpoints:
+
+- `results/checkpoints/phobert/phobert_best.pt`
+- `results/checkpoints/phobert/sentiment/phobert_best.pt`
+- `results/checkpoints/phobert/topic/phobert_best.pt`
+
+### 7. Kết luận
+
+Trong phạm vi thực nghiệm hiện tại, PhoBERT Multi-task đạt Macro F1 cao hơn hai mô hình Single-task trên cả Sentiment và Topic Classification.
+
+Kết quả ủng hộ việc sử dụng Multi-task Learning cho bài toán phân loại đồng thời cảm xúc và chủ đề trên UIT-VSFC. Tuy nhiên, cần lưu ý giới hạn về thời gian huấn luyện của hai thí nghiệm Single-task khi diễn giải kết quả.
