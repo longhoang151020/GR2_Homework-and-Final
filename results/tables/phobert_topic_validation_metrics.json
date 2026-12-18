@@ -1,0 +1,115 @@
+{
+    "experiment": "phobert_topic",
+    "model_type": "phobert",
+    "task_mode": "topic",
+    "checkpoint": {
+        "path": "results/checkpoints/phobert/topic/phobert_best.pt",
+        "epoch": 4,
+        "best_val_loss": 0.3318249654833867
+    },
+    "validation_samples": 1583,
+    "metrics": {
+        "loss": 0.33184549191612706,
+        "sentiment_loss": 0.0,
+        "topic_loss": 0.33184549191612706,
+        "sentiment_accuracy": 0.0,
+        "topic_accuracy": 0.8926089703095389,
+        "sentiment_macro_f1": 0.0,
+        "topic_macro_f1": 0.7929845708571936,
+        "sentiment_macro_precision": 0.0,
+        "sentiment_macro_recall": 0.0,
+        "topic_macro_precision": 0.8410461223217581,
+        "topic_macro_recall": 0.7681931512466089,
+        "sentiment_per_class": {
+            "precision": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "recall": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "f1": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "support": [
+                0,
+                0,
+                0
+            ]
+        },
+        "topic_per_class": {
+            "precision": [
+                0.9242424242424242,
+                0.7765567765567766,
+                0.927536231884058,
+                0.7358490566037735
+            ],
+            "recall": [
+                0.9539530842745438,
+                0.7940074906367042,
+                0.9142857142857143,
+                0.4105263157894737
+            ],
+            "f1": [
+                0.9388627618640445,
+                0.7851851851851852,
+                0.920863309352518,
+                0.527027027027027
+            ],
+            "support": [
+                1151,
+                267,
+                70,
+                95
+            ]
+        },
+        "sentiment_confusion_matrix": [
+            [
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0
+            ]
+        ],
+        "topic_confusion_matrix": [
+            [
+                1098,
+                43,
+                2,
+                8
+            ],
+            [
+                49,
+                212,
+                1,
+                5
+            ],
+            [
+                2,
+                3,
+                64,
+                1
+            ],
+            [
+                39,
+                15,
+                2,
+                39
+            ]
+        ]
+    }
+}
