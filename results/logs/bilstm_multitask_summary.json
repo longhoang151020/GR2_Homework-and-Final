@@ -1,0 +1,63 @@
+{
+  "model_type": "bilstm",
+  "exp_name": "bilstm_multitask",
+  "best_epoch": 0,
+  "best_val_loss": 0.6340953660011291,
+  "total_epochs_trained": 11,
+  "final_train_loss": 0.13352530947027927,
+  "final_val_loss": 1.0633807027339934,
+  "final_val_sentiment_acc": 0.9128237523689198,
+  "final_val_topic_acc": 0.8616550852811118,
+  "config": {
+    "general": {
+      "seed": 42,
+      "epochs": 30,
+      "batch_size": 32,
+      "exp_name": "bilstm_multitask",
+      "data_dir": "data",
+      "results_dir": "results",
+      "resume_from": "results/checkpoints/bilstm/bilstm_latest.pt"
+    },
+    "model": {
+      "model_type": "bilstm",
+      "vocab_size": 4011,
+      "embedding_dim": 256,
+      "hidden_size": 256,
+      "num_layers": 2,
+      "dropout": 0.3,
+      "num_sentiment_classes": 3,
+      "num_topic_classes": 4,
+      "pad_idx": 0,
+      "bidirectional": true,
+      "min_freq": 1
+    },
+    "optimizer": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "loss": {
+      "sentiment_weight": 1.0,
+      "topic_weight": 1.0
+    },
+    "training": {
+      "early_stopping": true,
+      "patience": 5,
+      "max_grad_norm": 1.0,
+      "gradient_accumulation_steps": 1,
+      "scheduler": {
+        "enabled": true,
+        "factor": 0.5,
+        "patience": 3,
+        "min_lr": 1e-06
+      }
+    },
+    "hardware": {
+      "device": "cuda",
+      "num_workers": 4,
+      "mixed_precision": true
+    },
+    "sequence": {
+      "max_len": 128
+    }
+  }
+}
