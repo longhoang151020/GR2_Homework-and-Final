@@ -1,0 +1,42 @@
+general:
+  batch_size: 8
+  data_dir: data
+  epochs: 10
+  exp_name: phobert_sentiment
+  results_dir: results
+  resume_from: null
+  seed: 42
+hardware:
+  device: cuda
+  mixed_precision: true
+  num_workers: 4
+loss:
+  sentiment_weight: 1.0
+  topic_weight: 1.0
+model:
+  dropout: 0.1
+  freeze_encoder: false
+  model_name: vinai/phobert-base
+  model_type: phobert
+  num_sentiment_classes: 3
+  num_topic_classes: 4
+  pooling_strategy: cls
+  task_mode: sentiment
+  use_fast_tokenizer: false
+optimizer:
+  encoder_learning_rate: 2.0e-06
+  head_learning_rate: 2.0e-05
+  learning_rate: 2.0e-05
+  weight_decay: 0.01
+sequence:
+  max_len: 256
+training:
+  early_stopping: true
+  gradient_accumulation_steps: 2
+  max_grad_norm: 1.0
+  patience: 3
+  scheduler:
+    enabled: true
+    factor: 0.5
+    min_lr: 1.0e-07
+    patience: 2
