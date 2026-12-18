@@ -1,0 +1,42 @@
+general:
+  batch_size: 32
+  data_dir: data
+  epochs: 30
+  exp_name: bilstm_multitask
+  results_dir: results
+  resume_from: results/checkpoints/bilstm/bilstm_latest.pt
+  seed: 42
+hardware:
+  device: cuda
+  mixed_precision: true
+  num_workers: 4
+loss:
+  sentiment_weight: 1.0
+  topic_weight: 1.0
+model:
+  bidirectional: true
+  dropout: 0.3
+  embedding_dim: 256
+  hidden_size: 256
+  min_freq: 1
+  model_type: bilstm
+  num_layers: 2
+  num_sentiment_classes: 3
+  num_topic_classes: 4
+  pad_idx: 0
+  vocab_size: 10000
+optimizer:
+  learning_rate: 0.001
+  weight_decay: 0.0001
+sequence:
+  max_len: 128
+training:
+  early_stopping: true
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  patience: 5
+  scheduler:
+    enabled: true
+    factor: 0.5
+    min_lr: 1.0e-06
+    patience: 3
