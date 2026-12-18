@@ -1,364 +1,410 @@
-# UIT-VSFC Sentiment Analysis - BiLSTM & PhoBERT Multi-task Learning
+# UIT-VSFC Sentiment Analysis: BiLSTM & PhoBERT Multi-task Learning
 
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.15+-red.svg)](https://pytorch.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x-red.svg)](https://pytorch.org/)
 [![Transformers](https://img.shields.io/badge/Transformers-4.40+-yellow.svg)](https://huggingface.co/docs/transformers)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Multi-task Sentiment & Topic Classification** trên tập dữ liệu UIT-VSFC (Vietnamese Students' Feedback Corpus) sử dụng BiLSTM và PhoBERT.
+A Vietnamese Natural Language Processing project for **joint Sentiment and Topic Classification** using BiLSTM and PhoBERT on the UIT-VSFC dataset.
 
 ---
 
-## 📋 Tổng Quan
+## 1. Project Overview
 
-Dự án xây dựng pipeline hoàn chỉnh cho bài toán **Multi-task Learning** với 2 nhiệm vụ:
-- **Sentiment Classification**: 3 classes (Negative=0, Neutral=1, Positive=2)
-- **Topic Classification**: 4 classes (Facilities=0, Training Program=1, Lecturer=2, Others=3)
+This project implements an end-to-end Multi-task Learning pipeline for Vietnamese student feedback classification.
 
-Hai kiến trúc được triển khai và so sánh:
-| Model | Kiến Thức | Parameters | Đặc Điểm |
-|-------|-----------|------------|----------|
-| **BiLSTM** | From scratch | ~3.9M | Embedding → BiLSTM → 2 Heads |
-| **PhoBERT** | Pre-trained (vinai/phobert-base) | ~135M | Fine-tune encoder + 2 Heads |
+Two classification tasks are performed simultaneously:
 
----
+- **Sentiment Classification:** 3 classes (Negative, Neutral, Positive).
+- **Topic Classification:** 4 classes (Lecturer, Training Program, Facilities, Others).
 
-## 🏗️ Kiến Trúc Hệ Thống
+Two model architectures are implemented and compared:
 
+| Model | Architecture | Parameters | Description |
+|---|---|---:|---|
+| BiLSTM | Embedding + BiLSTM | ~3.9M | Trained from scratch |
+| PhoBERT | Pre-trained Transformer | ~135.6M | Fine-tuned `vinai/phobert-base` |
+
+The project also includes an Ablation Study to investigate the effect of Multi-task Learning compared with independent Single-task models.
+
+## 2. Dataset
+
+**UIT-VSFC (Vietnamese Students' Feedback Corpus)**
+
+The dataset contains Vietnamese student feedback with sentiment and topic annotations.
+
+### Dataset Splits
+
+| Split | Samples |
+|---|---:|
+| Train | 11,426 |
+| Validation | 1,583 |
+| Test | 3,166 |
+| **Total** | **16,175** |
+
+### Label Mapping
+
+**Sentiment Classification**
+
+| Label ID | Class |
+|---:|---|
+| 0 | Negative |
+| 1 | Neutral |
+| 2 | Positive |
+
+**Topic Classification**
+
+| Label ID | Class |
+|---:|---|
+| 0 | Lecturer |
+| 1 | Training Program |
+| 2 | Facilities |
+| 3 | Others |
+
+### Preprocessing
+
+- Vietnamese word segmentation using `underthesea`.
+- Text cleaning and whitespace normalization.
+- Punctuation normalization.
+- ID masking and normalization.
+- Internal duplicate analysis and cross-split leakage detection.
+- Removal of 80 training samples identified during leakage analysis.
+
+## 3. Model Architectures
+
+### BiLSTM Multi-task Model
+
+```text
+Input IDs
+    |
+Embedding (256)
+    |
+BiLSTM (2 layers, bidirectional, hidden=256)
+    |
+Shared Representation (512)
+    |-----------------------|
+    |                       |
+Sentiment Head          Topic Head
+(3 classes)             (4 classes)
 ```
-src/
-├── datasets.py           # Dataset classes (BiLSTMDataset, PhoBERTDataset)
-├── collators.py          # Dynamic padding collators
-├── models/
-│   ├── bilstm.py         # BiLSTM multi-task model
-│   └── phobert.py        # PhoBERT multi-task model
-├── train.py              # Training pipeline
-├── evaluate.py           # Evaluation & metrics
-└── preprocessing/
-    ├── vn_tokenize.py    # Vietnamese tokenization (underthesea + vocab)
-    ├── clean.py          # Text cleaning
-    └── split.py          # Data leakage detection & removal
+
+### PhoBERT Multi-task Model
+
+```text
+Input IDs + Attention Mask
+    |
+PhoBERT Encoder (12 layers, hidden=768)
+    |
+Pooling (CLS / Mean / Max)
+    |
+Shared Representation (768)
+    |-----------------------|
+    |                       |
+Sentiment Head          Topic Head
+(3 classes)             (4 classes)
 ```
 
-### Model Architectures
+The PhoBERT implementation supports three task modes:
 
-**BiLSTM:**
-```
-Input IDs → Embedding(256) → BiLSTM(2 layers, bidirectional, hidden=256)
-                                          ↓
-                              Shared Representation (512 = 256×2)
-                              ↙                       ↘
-                    Sentiment Head(3)           Topic Head(4)
-```
+- `multitask`: Both classification heads are active.
+- `sentiment`: Only the sentiment head is active.
+- `topic`: Only the topic head is active.
 
-**PhoBERT:**
-```
-Input IDs + Attention Mask → PhoBERT Encoder (12 layers, hidden=768)
-                                        ↓
-                              Pooling (CLS/Mean/Max)
-                                        ↓
-                              Shared Representation (768)
-                              ↙                       ↘
-                    Sentiment Head(3)           Topic Head(4)
+## 4. Multi-task Learning
+
+The Multi-task model learns both classification tasks through a shared representation.
+
+The total training loss is calculated using a weighted sum:
+
+```text
+L_total = w_sentiment * L_sentiment
+        + w_topic * L_topic
 ```
 
----
+Single-task experiments calculate loss only for their corresponding active task.
 
-## 📊 Dữ Liệu - UIT-VSFC
+This design allows the project to investigate whether jointly learning sentiment and topic representations improves classification performance.
 
-| Split | Samples | Sentiment Distribution | Topic Distribution |
-|-------|---------|------------------------|-------------------|
-| Train | 11,426  | Neg: 5,325, Neu: 458, Pos: 5,643 | Fac: 8,166, TP: 2,201, Lec: 497, Oth: 562 |
-| Val   | 1,583   | Balanced               | Balanced          |
-| Test  | 3,166   | Balanced               | Balanced          |
+## 5. Experimental Results
 
-**Preprocessing Applied:**
-- Vietnamese word segmentation (underthesea)
-- Text cleaning (whitespace, punctuation normalization)
-- Data leakage removal (80 samples removed from train)
-- ID masking (`WZJWZ*` → `wzjwz id`)
+All final test metrics below are obtained from the held-out Test Set using the selected best checkpoints.
 
----
+### 5.1 BiLSTM vs PhoBERT
 
-## 🚀 Cài Đặt
+| Metric | Task | BiLSTM | PhoBERT |
+|---|---|---:|---:|
+| Accuracy | Sentiment | 88.50% | **93.49%** |
+| Macro F1 | Sentiment | 68.59% | **80.56%** |
+| Macro Precision | Sentiment | 71.05% | **85.55%** |
+| Macro Recall | Sentiment | 67.65% | **77.87%** |
+| Accuracy | Topic | 87.74% | **88.91%** |
+| Macro F1 | Topic | 75.88% | **78.20%** |
+| Macro Precision | Topic | 79.02% | **81.00%** |
+| Macro Recall | Topic | 73.65% | **76.59%** |
 
-### Yêu Cầu
+PhoBERT outperforms BiLSTM on both classification tasks, with a particularly notable improvement in Sentiment Macro F1.
+
+### 5.2 PhoBERT Per-class F1
+
+**Sentiment Classification**
+
+| Class | F1-score | Support |
+|---|---:|---:|
+| Negative | 95.55% | 1,409 |
+| Neutral | 50.94% | 167 |
+| Positive | 95.21% | 1,590 |
+
+**Topic Classification**
+
+| Class | F1-score | Support |
+|---|---:|---:|
+| Lecturer | 93.90% | 2,290 |
+| Training Program | 77.30% | 572 |
+| Facilities | 92.73% | 145 |
+| Others | 48.85% | 159 |
+
+The Neutral and Others classes remain challenging, indicating the impact of class imbalance and limited minority-class samples.
+
+### 5.3 Ablation Study: Multi-task vs Single-task
+
+The Ablation Study compares three PhoBERT experiments:
+
+| Experiment | Task Mode | Best Epoch |
+|---|---|---:|
+| Baseline | Multi-task | 8 |
+| Experiment 1 | Sentiment-only | 4 |
+| Experiment 2 | Topic-only | 4 |
+
+**Validation Results**
+
+| Metric | Multi-task | Sentiment-only | Topic-only |
+|---|---:|---:|---:|
+| Validation Loss | 0.5386 | 0.2337 | 0.3318 |
+| Sentiment Macro F1 | **84.61%** | 82.28% | N/A |
+| Topic Macro F1 | **79.68%** | N/A | 79.30% |
+
+Multi-task improvements over the corresponding Single-task experiments:
+
+- Sentiment Macro F1: +2.33 percentage points.
+- Topic Macro F1: +0.38 percentage points.
+
+Within this experiment, Multi-task Learning achieves higher Macro F1 on both tasks. The improvement is more pronounced for Sentiment Classification.
+
+**Experimental limitation:** Both Single-task training runs were interrupted by a Provider API timeout after 7 of the configured 10 epochs. This was not an Early Stopping event. Their best checkpoints were saved at epoch 4 and used for validation comparison. The results should therefore be interpreted with this training limitation in mind.
+
+The held-out Test Set was not used for Ablation model selection or hyperparameter tuning.
+
+## 6. Visualizations
+
+Training curves, confusion matrices and classification reports are saved under `results/`.
+
+### PhoBERT Multi-task
+
+**Training History**
+
+![PhoBERT Multi-task Training History](results/figures/phobert_multitask_training_history.png)
+
+**Sentiment Confusion Matrix**
+
+![PhoBERT Sentiment Confusion Matrix](results/figures/phobert_multitask_sentiment_cm.png)
+
+**Topic Confusion Matrix**
+
+![PhoBERT Topic Confusion Matrix](results/figures/phobert_multitask_topic_cm.png)
+
+## 7. Project Structure
+
+```text
+.
+├── app/
+│   └── app.py
+├── configs/
+│   ├── bilstm.yaml
+│   ├── phobert.yaml
+│   ├── phobert_sentiment.yaml
+│   └── phobert_topic.yaml
+├── src/
+│   ├── models/
+│   │   ├── bilstm.py
+│   │   └── phobert.py
+│   ├── preprocessing/
+│   │   ├── clean.py
+│   │   ├── main.py
+│   │   ├── split.py
+│   │   └── vn_tokenize.py
+│   ├── collators.py
+│   ├── datasets.py
+│   ├── evaluate.py
+│   └── train.py
+├── results/
+│   ├── figures/
+│   ├── logs/
+│   └── tables/
+├── README.md
+└── requirements.txt
+```
+
+## 8. Installation
+
+### Requirements
+
 - Python 3.10+
-- CUDA 11.8+ (cho GPU training)
-- 8GB+ RAM (16GB+ khuyến nghị cho PhoBERT)
+- PyTorch 2.x
+- CUDA-compatible GPU recommended for PhoBERT fine-tuning.
+- 16GB RAM recommended.
 
-### Cài Đặt Dependencies
+### Setup
 
 ```bash
 # Clone repository
 git clone https://github.com/longhoang151020/GR2_Homework-and-Final.git
 cd GR2_Homework-and-Final
 
-# Tạo virtual environment
+# Create virtual environment
 python -m venv .venv
-source .venv/bin/activate  # Linux/Mac
-# .venv\Scripts\activate   # Windows
+source .venv/bin/activate
 
-# Cài đặt packages
+# Install dependencies
 pip install -r requirements.txt
-
-# Hoặc cài đặt riêng cho GPU (CUDA 12.1)
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
-pip install transformers scikit-learn pandas matplotlib seaborn underthesea pyyaml tqdm
 ```
 
----
+The first PhoBERT run downloads the pre-trained `vinai/phobert-base` model from Hugging Face.
 
-## ⚙️ Cấu Hình
+## 9. Training
 
-### BiLSTM (`configs/bilstm.yaml`)
-```yaml
-general:
-  seed: 42
-  epochs: 30
-  batch_size: 32
-  exp_name: "bilstm_multitask"
-  data_dir: "data"
-  results_dir: "results"
-  device: "cuda"  # đổi "cpu" nếu không có GPU
+### Train BiLSTM
 
-model:
-  model_type: "bilstm"
-  vocab_size: 10000      # sẽ ghi đè bởi vocab thực tế
-  embedding_dim: 256
-  hidden_size: 256
-  num_layers: 2
-  dropout: 0.3
-  num_sentiment_classes: 3
-  num_topic_classes: 4
-  pad_idx: 0
-  bidirectional: true
-  min_freq: 1
-
-optimizer:
-  learning_rate: 1e-3
-  weight_decay: 1e-4
-
-loss:
-  sentiment_weight: 1.0
-  topic_weight: 1.0
-
-training:
-  early_stopping: true
-  patience: 5
-  max_grad_norm: 1.0
-  scheduler:
-    enabled: true
-    factor: 0.5
-    patience: 3
-    min_lr: 1e-6
-
-sequence:
-  max_len: 128
-```
-
-### PhoBERT (`configs/phobert.yaml`)
-```yaml
-general:
-  seed: 42
-  epochs: 10
-  batch_size: 16
-  exp_name: "phobert_multitask"
-  device: "cuda"
-
-model:
-  model_type: "phobert"
-  model_name: "vinai/phobert-base"
-  use_fast_tokenizer: false
-  num_sentiment_classes: 3
-  num_topic_classes: 4
-  dropout: 0.1
-  pooling_strategy: "cls"     # "cls" | "mean" | "max"
-  freeze_encoder: false       # true = feature extraction, false = fine-tune
-
-optimizer:
-  learning_rate: 2e-5          # head LR
-  encoder_learning_rate: 2e-6  # encoder LR (thường nhỏ hơn 10x)
-  head_learning_rate: 2e-5
-  weight_decay: 0.01
-
-training:
-  early_stopping: true
-  patience: 3
-  max_grad_norm: 1.0
-```
-
----
-
-## 🏃‍♂️ Chạy Thử Nghiệm
-
-### 1. Train BiLSTM
 ```bash
-# Train từ đầu
 python src/train.py --config configs/bilstm.yaml
-
-# Resume từ checkpoint
-python src/train.py --config configs/bilstm.yaml
-# (tự động load results/checkpoints/bilstm/bilstm_latest.pt nếu có)
 ```
 
-### 2. Train PhoBERT
+### Train PhoBERT Multi-task
+
 ```bash
 python src/train.py --config configs/phobert.yaml
 ```
 
-### 3. Evaluate trên Test Set
+### Train PhoBERT Single-task
+
 ```bash
-# Evaluate BiLSTM (dùng best checkpoint)
+# Sentiment-only
+python src/train.py --config configs/phobert_sentiment.yaml
+
+# Topic-only
+python src/train.py --config configs/phobert_topic.yaml
+```
+
+Training configurations are stored in `configs/`.
+
+The training pipeline supports checkpointing, validation, early stopping and training history logging.
+
+## 10. Evaluation
+
+### Evaluate on Test Set
+
+```bash
+# BiLSTM
 python src/evaluate.py --config configs/bilstm.yaml
 
-# Evaluate PhoBERT
+# PhoBERT Multi-task
 python src/evaluate.py --config configs/phobert.yaml
-
-# Evaluate với checkpoint cụ thể
-python src/evaluate.py --config configs/bilstm.yaml --checkpoint results/checkpoints/bilstm/bilstm_best.pt
 ```
 
-### 4. Chạy Đầy Đủ Pipeline (Train + Eval)
+### Evaluate on Validation Set
+
 ```bash
-# Script chạy tự động train rồi evaluate
-python src/train.py --config configs/bilstm.yaml && python src/evaluate.py --config configs/bilstm.yaml
+# Multi-task
+python src/evaluate.py --config configs/phobert.yaml --split validation
+
+# Sentiment-only
+python src/evaluate.py \
+    --config configs/phobert_sentiment.yaml \
+    --checkpoint results/checkpoints/phobert/sentiment/phobert_best.pt \
+    --split validation
+
+# Topic-only
+python src/evaluate.py \
+    --config configs/phobert_topic.yaml \
+    --checkpoint results/checkpoints/phobert/topic/phobert_best.pt \
+    --split validation
 ```
 
----
+The default evaluation split is `test`.
 
-## 📈 Kết Quả (BiLSTM - Epoch 2, CPU)
+### Evaluation Metrics
 
-| Metric | Sentiment | Topic |
-|--------|-----------|-------|
-| **Accuracy** | **89.10%** | **86.83%** |
-| Macro F1 | 67.32% | 74.49% |
-| Macro Precision | 74.96% | 76.73% |
-| Macro Recall | 66.23% | 74.08% |
+- Accuracy
+- Macro Precision
+- Macro Recall
+- Macro F1-score
+- Per-class Precision, Recall and F1-score
+- Confusion Matrix
 
-**Per-class F1 (Sentiment):**
-- Negative: 91.10% (support=1,409)
-- Neutral: 18.96% (support=167) ⚠️
-- Positive: 91.89% (support=1,590)
+## 11. Results and Artifacts
 
-**Per-class F1 (Topic):**
-- Facilities: 92.54% (support=2,290)
-- Training Program: 73.82% (support=572)
-- Lecturer: 90.00% (support=145)
-- Others: 41.60% (support=159) ⚠️
+The pipeline automatically saves experiment outputs under `results/`.
 
-> ⚠️ **Lưu ý**: Neutral (sentiment) và Others (topic) có F1 thấp do class imbalance (support ít). Cần cân nhắc weighted loss hoặc oversampling khi train đầy đủ.
-
----
-
-## 📁 Cấu Trúc Kết Quả
-
-Kết quả được tự động lưu vào thư mục `results/`:
-
-```
+```text
 results/
 ├── checkpoints/
 │   ├── bilstm/
-│   │   ├── bilstm_best.pt      # Best validation loss
-│   │   └── bilstm_latest.pt    # Latest epoch
 │   └── phobert/
-│       ├── phobert_best.pt
-│       └── phobert_latest.pt
+│       ├── sentiment/
+│       └── topic/
 ├── figures/
-│   ├── {exp_name}_sentiment_cm.png    # Confusion matrix
-│   ├── {exp_name}_topic_cm.png
-│   └── {exp_name}_training_history.png # Loss/Acc curves
-├── tables/
-│   ├── {exp_name}_test_metrics.json        # All metrics
-│   └── {exp_name}_classification_reports.json # sklearn reports
-└── logs/
-    ├── {exp_name}_config.yaml      # Config used
-    ├── {exp_name}_history.json     # Per-epoch history
-    └── {exp_name}_summary.json     # Final summary
+├── logs/
+└── tables/
 ```
 
----
+Important artifacts:
 
-## 🔧 Các Lệnh Hữu Ích
+- `results/logs/`: Training configurations, epoch histories and summaries.
+- `results/figures/`: Training curves and confusion matrices.
+- `results/tables/`: Test metrics, classification reports and Validation Ablation metrics.
 
-```bash
-# Xem training history
-cat results/logs/bilstm_multitask_history.json | python -m json.tool
+Validation metrics:
 
-# Xem test metrics
-cat results/tables/bilstm_multitask_test_metrics.json | python -m json.tool
+- `phobert_multitask_validation_metrics.json`
+- `phobert_sentiment_validation_metrics.json`
+- `phobert_topic_validation_metrics.json`
 
-# Tensorboard (nếu thêm logging)
-tensorboard --logdir results/logs/
+Test metrics:
 
-# Kiểm tra GPU
-python -c "import torch; print(f'CUDA: {torch.cuda.is_available()}'); print(f'GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else "N/A"}')"
-```
+- `bilstm_multitask_test_metrics.json`
+- `phobert_multitask_test_metrics.json`
 
----
+## 12. Limitations and Future Work
 
-## 📝 Git History
+### Limitations
 
-Dự án được phát triển theo 7 commits trên nhánh `Duwcs/Pre-Eda`:
+- Class imbalance affects Neutral sentiment and Others topic classification.
+- Single-task Ablation runs were interrupted before reaching the configured maximum epochs.
+- PhoBERT has substantially more parameters and higher computational requirements than BiLSTM.
+- Results are based on one experimental seed.
 
-| # | Commit | Message |
-|---|--------|---------|
-| 1 | `68088a73` | Chặng 2: Collators |
-| 2 | `7894e3ed` | Chặng 1: Datasets |
-| 3 | `6b8ba21e` | Chặng 3: BiLSTM Model |
-| 4 | `c1a29c3c` | Chặng 4: PhoBERT Model |
-| 5 | `ec492001` | Chặng 5: Training Pipeline |
-| 6 | `abab7430` | Chặng 6: Evaluation Script |
-| 7 | `41c09767` | Chặng 6-7: Configs & Results |
+### Future Work
 
----
+- Improve minority-class performance using class weighting or sampling strategies.
+- Repeat experiments with multiple random seeds.
+- Investigate task-specific representations and loss weighting.
+- Optimize inference latency and memory usage.
+- Improve deployment and user-facing inference interface.
 
-## 🎯 Roadmap
+## 13. License
 
-- [x] Pipeline end-to-end (Data → Model → Train → Eval)
-- [x] BiLSTM & PhoBERT implementations
-- [x] Dynamic padding, multi-task loss, checkpointing
-- [x] Evaluation với metrics đầy đủ + visualization
-- [ ] **Train đầy đủ trên GPU** (30 epochs BiLSTM, 10 epochs PhoBERT)
-- [ ] **So sánh chi tiết** 2 models (metrics, speed, memory)
-- [ ] **Class imbalance handling** (weighted loss, focal loss, oversampling)
-- [ ] **Hyperparameter tuning** (Optuna/Ray Tune)
-- [ ] **Ensemble** BiLSTM + PhoBERT
-- [ ] **Deployment** (FastAPI/Streamlit demo)
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
 
----
+## 14. Acknowledgments
 
-## 🤝 Contributing
+- **UIT-VSFC:** Vietnamese Students' Feedback Corpus.
+- **PhoBERT:** `vinai/phobert-base` by VinAI Research.
+- **underthesea:** Vietnamese NLP toolkit.
+- **Hugging Face Transformers:** Pre-trained model infrastructure.
 
-1. Fork repository
-2. Tạo feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
-5. Mở Pull Request
+## 15. Contact
 
----
+**Author:** Long Hoang
 
-## 📄 License
+**GitHub:** [@longhoang151020](https://github.com/longhoang151020)
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
-
-## 🙏 Acknowledgments
-
-- **UIT-VSFC Dataset**: Vietnamese Students' Feedback Corpus
-- **PhoBERT**: `vinai/phobert-base` by VinAI Research
-- **underthesea**: Vietnamese NLP toolkit
-- **Hugging Face Transformers**: Pre-trained models & utilities
-
----
-
-## 📞 Contact
-
-**Author**: Long Hoang  
-**GitHub**: [@longhoang151020](https://github.com/longhoang151020)  
-**Project**: [GR2_Homework-and-Final](https://github.com/longhoang151020/GR2_Homework-and-Final)
-
----
-
-> ⭐ Nếu project hữu ích, hãy cho một star để ủng hộ!
+**Repository:** [GR2_Homework-and-Final](https://github.com/longhoang151020/GR2_Homework-and-Final)
