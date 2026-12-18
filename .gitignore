@@ -4,6 +4,7 @@ __pycache__/
 *.pt
 *.pth
 *.pkl
+!artifacts/bilstm/vocab.pkl
 .ipynb_checkpoints/
 .venv/
 
