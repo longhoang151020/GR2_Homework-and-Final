@@ -1,0 +1,52 @@
+# PhoBERT Configuration - Topic Only
+# Cấu hình experiment cho PhoBERT Single-task Topic Classification
+# RTX 3050 4GB VRAM optimized
+
+general:
+  seed: 42
+  epochs: 10
+  batch_size: 8  # Giảm batch size cho VRAM 4GB
+  exp_name: "phobert_topic"
+  data_dir: "data"
+  results_dir: "results"
+  resume_from: null  # Đường dẫn checkpoint để resume training
+
+model:
+  model_type: "phobert"
+  model_name: "vinai/phobert-base"
+  use_fast_tokenizer: false
+  num_sentiment_classes: 3
+  num_topic_classes: 4
+  dropout: 0.1
+  pooling_strategy: "cls"  # "cls", "mean", hoặc "max"
+  freeze_encoder: false  # False = fine-tune toàn bộ encoder
+  task_mode: "topic"  # "multitask", "sentiment", hoặc "topic"
+
+optimizer:
+  learning_rate: 2e-5  # Learning rate cho classification heads
+  encoder_learning_rate: 2e-6  # Learning rate cho PhoBERT encoder (thường nhỏ hơn)
+  head_learning_rate: 2e-5
+  weight_decay: 0.01
+
+loss:
+  sentiment_weight: 1.0
+  topic_weight: 1.0
+
+training:
+  early_stopping: true
+  patience: 3
+  max_grad_norm: 1.0
+  gradient_accumulation_steps: 2  # Accumulate gradients để mô phỏng batch_size=16
+  scheduler:
+    enabled: true
+    factor: 0.5
+    patience: 2
+    min_lr: 1e-7
+
+hardware:
+  device: "cuda"  # "cuda" hoặc "cpu"
+  num_workers: 4
+  mixed_precision: true  # Bật mixed precision (FP16) cho GPU
+
+sequence:
+  max_len: 256  # null = không truncate, dùng dynamic padding
