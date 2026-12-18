@@ -11,3 +11,4 @@ data/test/
 data/train/
 data/validation/  
 data/processed
+models/pretrain/
