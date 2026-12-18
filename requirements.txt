@@ -2,9 +2,11 @@ torch
 transformers
 scikit-learn
 pandas
+numpy
 matplotlib
 seaborn
 underthesea
+wordfreq
 streamlit
-gradio
-pyyaml
+jupyter
+gdown
