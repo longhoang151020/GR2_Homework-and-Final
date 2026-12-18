@@ -8,7 +8,7 @@ general:
   exp_name: "bilstm_multitask"
   data_dir: "data"
   results_dir: "results"
-  resume_from: null  # Đường dẫn checkpoint để resume training
+  resume_from: "results/checkpoints/bilstm/bilstm_latest.pt"  # Đường dẫn checkpoint để resume training
 
 model:
   model_type: "bilstm"
@@ -24,8 +24,8 @@ model:
   min_freq: 1  # Tần suất tối thiểu để từ vào vocab
 
 optimizer:
-  learning_rate: 1e-3
-  weight_decay: 1e-4
+  learning_rate: 0.001
+  weight_decay: 0.0001
 
 loss:
   sentiment_weight: 1.0
@@ -35,6 +35,7 @@ training:
   early_stopping: true
   patience: 5
   max_grad_norm: 1.0
+  gradient_accumulation_steps: 1  # 1 = không accumulation, tăng nếu VRAM không đủ
   scheduler:
     enabled: true
     factor: 0.5
@@ -42,8 +43,9 @@ training:
     min_lr: 1e-6
 
 hardware:
-  device: "cpu"  # "cuda" hoặc "cpu"
+  device: "cuda"  # "cuda" hoặc "cpu"
   num_workers: 4
+  mixed_precision: true  # Bật mixed precision (FP16) cho GPU
 
 sequence:
   max_len: 128  # null = không truncate, dùng dynamic padding
