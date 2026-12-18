@@ -14,14 +14,16 @@
   "hidden_size": 768,
   "id2label": {
     "0": "ti\u00eau c\u1ef1c",
-    "1": "t\u00edch c\u1ef1c"
+    "1": "trung t\u00ednh",
+    "2": "t\u00edch c\u1ef1c"
   },
   "initializer_range": 0.02,
   "intermediate_size": 3072,
   "is_decoder": false,
   "label2id": {
     "ti\u00eau c\u1ef1c": 0,
-    "t\u00edch c\u1ef1c": 1
+    "trung t\u00ednh": 1,
+    "t\u00edch c\u1ef1c": 2
   },
   "layer_norm_eps": 1e-05,
   "max_position_embeddings": 258,
@@ -29,7 +31,6 @@
   "num_attention_heads": 12,
   "num_hidden_layers": 12,
   "pad_token_id": 1,
-  "problem_type": "single_label_classification",
   "tie_word_embeddings": true,
   "tokenizer_class": "PhobertTokenizer",
   "transformers_version": "5.20.2",

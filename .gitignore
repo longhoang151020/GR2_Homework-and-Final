@@ -10,6 +10,3 @@ data/type_txt/
 data/test/
 data/train/
 data/validation/  
-
-# model goc qua lon cho GitHub; dung scripts/model_parts.py merge de ghep tu cac part
-models/phobert/model.safetensors

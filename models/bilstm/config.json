@@ -10,11 +10,17 @@
   "epochs": 15,
   "patience": 3,
   "seed": 42,
-  "num_classes": 2,
-  "vocab_size": 2040,
+  "num_classes": 3,
+  "vocab_size": 2071,
   "pad_idx": 0,
   "labels": [
     "tiêu cực",
+    "trung tính",
     "tích cực"
+  ],
+  "class_weight": [
+    0.840451180934906,
+    2.9114081859588623,
+    0.8258227705955505
   ]
 }

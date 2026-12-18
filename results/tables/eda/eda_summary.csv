@@ -14,4 +14,4 @@
 13,Phân tích Subword PhoBERT,Chưa chạy (không tải được PhoBERT tokenizer)
 14,Phân tích UNK Rate,Chưa chạy (không tải được PhoBERT tokenizer)
 15,Lựa chọn Max Length,Max Length = 64 cho cả hai mô hình. Độ phủ: len_word/train 99.85%; len_word/validation 99.81%
-16,Tổng kết EDA,"Bỏ nhãn trung tính (4%, phân loại 2 lớp); chuẩn hóa NFC, kiểu dấu thanh, khoảng trắng, token wzjwz; xử lý câu trùng và xung đột nhãn; loại câu train trùng validation/test; tách từ underthesea; vocab BiLSTM min_freq = 2; max_len = 64"
+16,Tổng kết EDA,"Giữ 3 nhãn (trung tính ~4%, dùng class weight); chuẩn hóa NFC, kiểu dấu thanh, khoảng trắng, token wzjwz; xử lý câu trùng và xung đột nhãn; loại câu train trùng validation/test; tách từ underthesea; vocab BiLSTM min_freq = 2; max_len = 64"

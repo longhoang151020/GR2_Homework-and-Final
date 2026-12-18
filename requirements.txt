@@ -10,3 +10,4 @@ wordfreq
 streamlit
 jupyter
 gdown
+plotly
