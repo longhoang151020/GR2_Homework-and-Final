@@ -1,0 +1,27 @@
+{
+  "vocab_size": 2057,
+  "emb_dim": 200,
+  "hidden": 128,
+  "n_layers": 2,
+  "dropout": 0.4,
+  "num_classes": 3,
+  "pad_id": 0,
+  "unk_id": 1,
+  "max_len": 40,
+  "class_names": [
+    "tiêu cực",
+    "trung tính",
+    "tích cực"
+  ],
+  "label_map": {
+    "0": 0,
+    "1": 1,
+    "2": 2
+  },
+  "use_neutral": true,
+  "use_class_weight": true,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "batch_train": 64,
+  "seed": 42
+}
